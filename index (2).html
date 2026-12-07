@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-KFFJHD6B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'GTM-KFFJHD6B');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caixa &amp; Lar Pro — Controle de Giro, Empréstimos e Finanças da Casa</title>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              950: '#071318',
+              900: '#0D212A',
+              800: '#163542',
+              700: '#1F4B5C',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TELA INICIAL DE ENTRADA (LOGIN, CADASTRO E 1º MÊS GRÁTIS)          -->
+  <!-- ===================================================================== -->
+  <section id="telaEntrada" class="min-h-screen bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Coluna Esquerda: Proposta de Valor e Teste Grátis de 30 Dias -->
+      <div class="lg:col-span-5 bg-white/5 backdrop-blur-xs border border-white/10 rounded-3xl p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-400/20 border border-teal-300/30 text-teal-200 text-xs font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-teal-300"></span>
+            Assinatura Mensal • 1º Mês Grátis (30 Dias)
+          </div>
+
+          <div class="space-y-1.5">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Caixa &amp; Lar Pro
+            </h1>
+            <p class="text-sm text-teal-200 font-semibold">
+              Empréstimos a Juros &amp; Finanças da Casa em um só lugar
+            </p>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Feito para quem precisa separar o capital de giro do lucro real nos empréstimos (24 dias e mensais) e para quem quer organizar o orçamento familiar sem complicação.
+          </p>
+
+          <div class="space-y-2.5 pt-1 text-xs text-slate-100">
+            <div class="flex items-start gap-3 bg-white/5 rounded-2xl p-3 border border-white/10">
+              <span class="font-extrabold text-teal-300 shrink-0">01</span>
+              <span><strong>Proteção de Capital:</strong> o dinheiro emprestado que volta não se mistura com lucro disponível para gastar.</span>
+            </div>
+            <div class="flex items-start gap-3 bg-white/5 rounded-2xl p-3 border border-white/10">
+              <span class="font-extrabold text-teal-300 shrink-0">02</span>
+              <span><strong>Gráfico de Pizza &amp; 4 Potes:</strong> visualize na hora 40% Contas Fixas, 25% Giro/Reserva, 20% Pessoais e 15% Porquinho.</span>
+            </div>
+            <div class="flex items-start gap-3 bg-white/5 rounded-2xl p-3 border border-white/10">
+              <span class="font-extrabold text-teal-300 shrink-0">03</span>
+              <span><strong>12 Meses Automáticos + Manual Interativo:</strong> projeção anual automática e guia clicável para tirar dúvidas na hora.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-white/10">
+          <button
+            id="btnDemoRapida"
+            type="button"
+            class="w-full py-3.5 px-4 rounded-2xl bg-teal-400 hover:bg-teal-300 text-brand-950 font-extrabold text-sm shadow-lg transition cursor-pointer"
+          >
+            Testar Agora sem Cadastro (Modo Demonstração)
+          </button>
+          <p class="text-[11px] text-slate-300 text-center mt-2">
+            Entra direto com dados de exemplo prontos para explorar.
+          </p>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Acesso com E-mail e Senha ou Criação de Conta -->
+      <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-teal-50 border border-teal-200 rounded-2xl px-4 py-2.5">
+            <span class="text-xs font-extrabold text-teal-950">
+              Plano Mensal com 30 dias grátis para testar
+            </span>
+            <span class="text-[11px] font-bold text-teal-800 bg-white px-2.5 py-0.5 rounded-full border border-teal-200">
+              R$ 0,00 nos primeiros 30 dias
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200" role="tablist">
+            <button
+              id="abaAuthEntrar"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-brand-900 text-white shadow-xs"
+            >
+              Entrar na Conta
+            </button>
+            <button
+              id="abaAuthCriar"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-white"
+            >
+              Criar Conta (1 Mês Grátis)
+            </button>
+          </div>
+
+          <div id="alertaAuth" class="hidden rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border"></div>
+
+          <!-- FORMULÁRIO ENTRAR -->
+          <form id="formEntrar" class="space-y-4">
+            <div>
+              <label for="loginEmail" class="block text-xs font-bold text-slate-700 mb-1.5">
+                E-mail
+              </label>
+              <input
+                id="loginEmail"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="seuemail@exemplo.com"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white rounded-2xl px-4 py-3 text-sm font-medium outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="loginSenha" class="block text-xs font-bold text-slate-700 mb-1.5">
+                Senha
+              </label>
+              <input
+                id="loginSenha"
+                type="password"
+                required
+                minlength="4"
+                autocomplete="current-password"
+                placeholder="Sua senha"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white rounded-2xl px-4 py-3 text-sm font-medium outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-4 rounded-2xl bg-brand-900 hover:bg-brand-800 text-white font-extrabold text-sm shadow-sm transition cursor-pointer"
+            >
+              Entrar no Aplicativo
+            </button>
+
+            <p class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              Seus dados ficam salvos separadamente por e-mail neste aparelho. Se ainda não criou sua conta, clique na aba <strong>Criar Conta (1 Mês Grátis)</strong>.
+            </p>
+          </form>
+
+          <!-- FORMULÁRIO CRIAR CONTA -->
+          <form id="formCriarConta" class="hidden space-y-4">
+            <div>
+              <label for="cadNome" class="block text-xs font-bold text-slate-700 mb-1.5">
+                Seu nome completo
+              </label>
+              <input
+                id="cadNome"
+                type="text"
+                required
+                placeholder="Ex.: João Pedro Silva"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white rounded-2xl px-4 py-3 text-sm font-medium outline-none"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cadEmail" class="block text-xs font-bold text-slate-700 mb-1.5">
+                  E-mail
+                </label>
+                <input
+                  id="cadEmail"
+                  type="email"
+                  required
+                  placeholder="seuemail@exemplo.com"
+                  class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white rounded-2xl px-4 py-3 text-sm font-medium outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="cadSenha" class="block text-xs font-bold text-slate-700 mb-1.5">
+                  Senha (mín. 4 dígitos)
+                </label>
+                <input
+                  id="cadSenha"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="Crie sua senha"
+                  class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white rounded-2xl px-4 py-3 text-sm font-medium outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="cadPerfilInicial" class="block text-xs font-bold text-slate-700 mb-1.5">
+                Como você vai usar primeiro?
+              </label>
+              <select
+                id="cadPerfilInicial"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 focus:bg-white rounded-2xl px-4 py-3 text-sm font-semibold text-slate-900 outline-none"
+              >
+                <option value="giro">Modo Giro &amp; Empréstimos (24 dias e Mensais)</option>
+                <option value="casa">Modo Casa &amp; Orçamento (Finanças Familiares)</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-sm transition cursor-pointer"
+            >
+              Criar Conta e Ativar 30 Dias Grátis
+            </button>
+          </form>
+        </div>
+
+        <p class="text-[11px] text-slate-500 border-t border-slate-100 pt-3">
+          Você pode alternar entre o <strong>Modo Giro &amp; Empréstimos</strong> e o <strong>Modo Casa &amp; Orçamento</strong> a qualquer momento dentro do aplicativo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. APLICATIVO PRINCIPAL                                               -->
+  <!-- ===================================================================== -->
+  <div id="appPrincipal" class="hidden flex-1 flex flex-col">
+
+    <!-- Faixa de Status da Conta & Teste Grátis -->
+    <div class="bg-brand-950 text-slate-200 border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center flex-wrap gap-2 min-w-0">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 font-bold shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+            Assinatura Mensal • 1º Mês Grátis
+          </span>
+          <span id="badgeContaAtiva" class="font-bold text-white truncate"></span>
+          <span id="badgeDiasTeste" class="text-slate-400 tabular-nums"></span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="statusSalvamento" class="text-[11px] text-teal-300 font-semibold hidden sm:inline">
+            Salvo automaticamente
+          </span>
+          <button
+            id="btnSairConta"
+            type="button"
+            class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-rose-950 text-slate-200 hover:text-rose-200 border border-slate-700 font-bold transition cursor-pointer"
+          >
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cabeçalho Principal -->
+    <header class="bg-brand-900 text-white shadow-md sticky top-0 z-30 border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-3 space-y-3">
+
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">
+                Caixa &amp; Lar Pro
+              </h1>
+              <p class="text-[11px] sm:text-xs text-teal-200 truncate">
+                Controle de Giro, Empréstimos e Finanças da Casa
+              </p>
+            </div>
+
+            <!-- Ações rápidas no mobile -->
+            <div class="flex md:hidden items-center gap-1.5 shrink-0">
+              <button
+                id="btnRestaurarExemploMob"
+                type="button"
+                class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer"
+              >
+                Exemplo
+              </button>
+              <button
+                id="btnZerarDadosMob"
+                type="button"
+                class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 hover:bg-rose-950 text-slate-300 hover:text-rose-200 border border-slate-700 cursor-pointer"
+              >
+                Zerar
+              </button>
+            </div>
+          </div>
+
+          <!-- Seletor de Modo + Ações Desktop -->
+          <div class="flex items-center justify-between md:justify-end gap-2.5">
+            <div class="bg-brand-950/90 p-1 rounded-2xl border border-slate-800 grid grid-cols-2 gap-1 flex-1 sm:flex-initial" role="group" aria-label="Alternar modo">
+              <button
+                id="btnModoGiro"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap"
+              >
+                Giro &amp; Empréstimos
+              </button>
+              <button
+                id="btnModoCasa"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap"
+              >
+                Casa &amp; Orçamento
+              </button>
+            </div>
+
+            <div class="hidden md:flex items-center gap-1.5 shrink-0">
+              <button
+                id="btnRestaurarExemploDesk"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+              >
+                Restaurar Exemplo
+              </button>
+              <button
+                id="btnZerarDadosDesk"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-rose-950 text-slate-300 hover:text-rose-200 border border-slate-700 transition cursor-pointer"
+              >
+                Zerar Tudo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu de Navegação (4 Abas) -->
+        <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-brand-950/70 p-1 rounded-2xl border border-slate-800" aria-label="Abas do aplicativo">
+          <button
+            data-aba="painel"
+            type="button"
+            class="nav-aba-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>Visão Geral</span>
+          </button>
+
+          <button
+            data-aba="lancamentos"
+            type="button"
+            class="nav-aba-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>Lançar Valores</span>
+            <span id="badgeQtdLancamentos" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/15 text-white tabular-nums">0</span>
+          </button>
+
+          <button
+            data-aba="historico"
+            type="button"
+            class="nav-aba-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>12 Meses Auto</span>
+          </button>
+
+          <button
+            data-aba="manual"
+            type="button"
+            class="nav-aba-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <span>Manual Interativo</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Barra de Aviso / Confirmação -->
+    <div id="avisoSistema" class="hidden max-w-6xl w-full mx-auto px-4 pt-4">
+      <div id="avisoSistemaBox" class="rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3 border shadow-xs">
+        <span id="avisoSistemaTexto"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btnConfirmarZerar"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer"
+          >
+            Confirmar e Zerar Tudo
+          </button>
+          <button
+            id="btnFecharAviso"
+            type="button"
+            class="px-2.5 py-1 rounded-xl text-xs font-bold underline cursor-pointer"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-6">
+
+      <!-- ================================================================= -->
+      <!-- ABA 1: VISÃO GERAL (PAINEL + GRÁFICO DE PIZZA + 4 POTES)          -->
+      <!-- ================================================================= -->
+      <section id="aba-painel" class="space-y-5" aria-label="Visão Geral">
+
+        <!-- Faixa Explicativa do Modo Ativo -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span id="tagModoAtivo" class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+              Modo Giro &amp; Empréstimos
+            </span>
+            <p id="descModoAtivo" class="text-xs sm:text-sm text-slate-600">
+              Separa capital de giro e principal devolvido do lucro real realizado nos ciclos de 24 dias e contratos mensais.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              id="btnIrLancamentosDoPainel"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-xs font-extrabold transition cursor-pointer"
+            >
+              Editar Valores e Gastos
+            </button>
+            <button
+              id="btnIrManualDoPainel"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer"
+            >
+              Tirar Dúvidas
+            </button>
+          </div>
+        </div>
+
+        <!-- CONTEÚDO PAINEL: MODO GIRO & EMPRÉSTIMOS -->
+        <div id="painelConteudoGiro" class="space-y-5">
+
+          <!-- 3 KPIs Principais -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
+              <span class="text-xs font-bold text-slate-500">Lucro Líquido Realizado no Mês</span>
+              <p id="giroKpiLucroTotal" class="text-2xl sm:text-3xl font-extrabold text-teal-700 tabular-nums">R$ 0,00</p>
+              <p id="giroKpiDetalheLucro" class="text-xs text-slate-500 tabular-nums">24d: R$ 0,00 + Mensais: R$ 0,00</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
+              <span class="text-xs font-bold text-slate-500">Novo Caixa de Giro (Próximo Mês)</span>
+              <p id="giroKpiNovoCaixa" class="text-2xl sm:text-3xl font-extrabold text-brand-900 tabular-nums">R$ 0,00</p>
+              <p id="giroKpiDetalheCaixa" class="text-xs text-slate-500 tabular-nums">Inicial + Principal + Reinvestimento</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
+              <span class="text-xs font-bold text-slate-500">Principal Recuperado (Mensais)</span>
+              <p id="giroKpiPrincipalVolta" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">R$ 0,00</p>
+              <p id="giroKpiJurosMensais" class="text-xs text-teal-700 font-semibold tabular-nums">Juros / Lucro Mensais: R$ 0,00</p>
+            </div>
+          </div>
+
+          <!-- Aviso de Proteção de Capital -->
+          <div id="alertaProtecaoGiro" class="rounded-2xl bg-teal-50/80 border border-teal-200 p-4 text-xs sm:text-sm text-teal-950 leading-relaxed">
+            <strong>Capital Protegido:</strong> o Caixa Inicial não entra na divisão de lucros.
+          </div>
+
+          <!-- Divisão dos 4 Potes + Gráfico de Pizza -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-brand-900">
+                  Divisão Automática do Lucro Realizado (4 Potes)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Ajuste as porcentagens nos campos abaixo; o gráfico de pizza e os valores atualizam na hora.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="badgeSomaGiro" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-teal-50 text-teal-800 border border-teal-200 tabular-nums">
+                  Soma: 100%
+                </span>
+                <button
+                  id="btnPadraoPotesGiro"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                >
+                  Padrão 40/25/20/15
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <!-- Gráfico de Pizza SVG -->
+              <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center space-y-3">
+                <svg id="graficoPizzaGiro" viewBox="0 0 160 160" class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-xs" aria-label="Gráfico de pizza dos 4 potes"></svg>
+                <div class="text-center">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Base Dividida</span>
+                  <p id="legendaTotalPizzaGiro" class="text-base font-extrabold text-brand-900 tabular-nums">R$ 0,00</p>
+                </div>
+              </div>
+
+              <!-- 4 Potes Editáveis + Legenda -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Pote 1 -->
+                  <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-900">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#0D212A]"></span>
+                        Contas Fixas
+                      </span>
+                      <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-xl px-2 py-1">
+                        <input id="pctGiroFixas" type="number" min="0" max="100" step="1" class="giro-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                        <span class="text-xs font-bold text-slate-500">%</span>
+                      </div>
+                    </div>
+                    <p id="valPoteGiroFixas" class="text-lg font-extrabold text-brand-900 tabular-nums">R$ 0,00</p>
+                    <p class="text-[11px] text-slate-500">Faculdade, taxas, contas mensais</p>
+                  </div>
+
+                  <!-- Pote 2 -->
+                  <div class="rounded-2xl border border-teal-200 p-3.5 bg-teal-50/50 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-900">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>
+                        Reinvestir no Giro
+                      </span>
+                      <div class="flex items-center gap-1 bg-white border border-teal-300 rounded-xl px-2 py-1">
+                        <input id="pctGiroReinvestir" type="number" min="0" max="100" step="1" class="giro-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                        <span class="text-xs font-bold text-slate-500">%</span>
+                      </div>
+                    </div>
+                    <p id="valPoteGiroReinvestir" class="text-lg font-extrabold text-teal-800 tabular-nums">R$ 0,00</p>
+                    <p class="text-[11px] text-teal-800">Fica no caixa para crescer o giro</p>
+                  </div>
+
+                  <!-- Pote 3 -->
+                  <div class="rounded-2xl border border-blue-200 p-3.5 bg-blue-50/40 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-950">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+                        Gastos Pessoais
+                      </span>
+                      <div class="flex items-center gap-1 bg-white border border-blue-300 rounded-xl px-2 py-1">
+                        <input id="pctGiroPessoais" type="number" min="0" max="100" step="1" class="giro-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                        <span class="text-xs font-bold text-slate-500">%</span>
+                      </div>
+                    </div>
+                    <p id="valPoteGiroPessoais" class="text-lg font-extrabold text-blue-900 tabular-nums">R$ 0,00</p>
+                    <p class="text-[11px] text-slate-600">Lazer, passeios e uso livre</p>
+                  </div>
+
+                  <!-- Pote 4 -->
+                  <div class="rounded-2xl border border-amber-200 p-3.5 bg-amber-50/50 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-950">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>
+                        Porquinho / Reserva
+                      </span>
+                      <div class="flex items-center gap-1 bg-white border border-amber-300 rounded-xl px-2 py-1">
+                        <input id="pctGiroPorquinho" type="number" min="0" max="100" step="1" class="giro-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                        <span class="text-xs font-bold text-slate-500">%</span>
+                      </div>
+                    </div>
+                    <p id="valPoteGiroPorquinho" class="text-lg font-extrabold text-amber-900 tabular-nums">R$ 0,00</p>
+                    <p class="text-[11px] text-amber-900">Reserva guardada fora do risco</p>
+                  </div>
+                </div>
+
+                <!-- Resumo de Saldos vs Gastos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="font-bold text-slate-600">Manter no Giro (Principal + Reinv.):</span>
+                    <strong id="giroResumoManter" class="font-extrabold text-brand-900 tabular-nums">R$ 0,00</strong>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="font-bold text-slate-600">Total Retirável (Fixas + Pess + Porq):</span>
+                    <strong id="giroResumoRetirar" class="font-extrabold text-teal-700 tabular-nums">R$ 0,00</strong>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="font-bold text-slate-600">Gasto Contas Fixas:</span>
+                    <strong id="giroResumoGastoFixas" class="font-extrabold text-slate-900 tabular-nums">R$ 0,00</strong>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="font-bold text-slate-600">Gasto Pessoais:</span>
+                    <strong id="giroResumoGastoPessoais" class="font-extrabold text-slate-900 tabular-nums">R$ 0,00</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTEÚDO PAINEL: MODO CASA & ORÇAMENTO -->
+        <div id="painelConteudoCasa" class="hidden space-y-5">
+
+          <!-- 3 KPIs da Casa -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
+              <span class="text-xs font-bold text-slate-500">Renda Total da Casa no Mês</span>
+              <p id="casaKpiRendaTotal" class="text-2xl sm:text-3xl font-extrabold text-teal-700 tabular-nums">R$ 0,00</p>
+              <p id="casaKpiDetalheRenda" class="text-xs text-slate-500 tabular-nums">Principal: R$ 0,00 + Extras: R$ 0,00</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
+              <span class="text-xs font-bold text-slate-500">Total de Despesas Lançadas</span>
+              <p id="casaKpiTotalGasto" class="text-2xl sm:text-3xl font-extrabold text-brand-900 tabular-nums">R$ 0,00</p>
+              <p class="text-xs text-slate-500">Soma das contas fixas e gastos pessoais</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
+              <span class="text-xs font-bold text-slate-500">Saldo Restante do Mês</span>
+              <p id="casaKpiSaldoRestante" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">R$ 0,00</p>
+              <p id="casaKpiStatus" class="text-xs font-semibold text-teal-700">Dentro do orçamento mensal</p>
+            </div>
+          </div>
+
+          <!-- 4 Potes da Casa + Gráfico de Pizza -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-brand-900">
+                  Divisão do Orçamento Familiar (4 Potes)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Organize sua renda mensal entre contas da casa, reserva, lazer e porquinho.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="badgeSomaCasa" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-teal-50 text-teal-800 border border-teal-200 tabular-nums">
+                  Soma: 100%
+                </span>
+                <button
+                  id="btnPadraoPotesCasa"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                >
+                  Padrão 40/25/20/15
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <!-- Gráfico de Pizza Casa -->
+              <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center space-y-3">
+                <svg id="graficoPizzaCasa" viewBox="0 0 160 160" class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-xs" aria-label="Gráfico de pizza do orçamento da casa"></svg>
+                <div class="text-center">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Renda Mensal</span>
+                  <p id="legendaTotalPizzaCasa" class="text-base font-extrabold text-brand-900 tabular-nums">R$ 0,00</p>
+                </div>
+              </div>
+
+              <!-- 4 Potes Casa -->
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Pote 1 Casa -->
+                <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-900">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#0D212A]"></span>
+                      Contas Fixas
+                    </span>
+                    <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-xl px-2 py-1">
+                      <input id="pctCasaFixas" type="number" min="0" max="100" step="1" class="casa-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                      <span class="text-xs font-bold text-slate-500">%</span>
+                    </div>
+                  </div>
+                  <p id="valPoteCasaFixas" class="text-lg font-extrabold text-brand-900 tabular-nums">R$ 0,00</p>
+                  <p class="text-[11px] text-slate-600 tabular-nums">
+                    Gasto: <strong id="gastoCasaFixas">R$ 0,00</strong> • Resta: <strong id="restaCasaFixas">R$ 0,00</strong>
+                  </p>
+                </div>
+
+                <!-- Pote 2 Casa -->
+                <div class="rounded-2xl border border-teal-200 p-3.5 bg-teal-50/50 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-900">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>
+                      Reserva / Segurança
+                    </span>
+                    <div class="flex items-center gap-1 bg-white border border-teal-300 rounded-xl px-2 py-1">
+                      <input id="pctCasaReserva" type="number" min="0" max="100" step="1" class="casa-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                      <span class="text-xs font-bold text-slate-500">%</span>
+                    </div>
+                  </div>
+                  <p id="valPoteCasaReserva" class="text-lg font-extrabold text-teal-800 tabular-nums">R$ 0,00</p>
+                  <p class="text-[11px] text-teal-800">Fundo de segurança da família</p>
+                </div>
+
+                <!-- Pote 3 Casa -->
+                <div class="rounded-2xl border border-blue-200 p-3.5 bg-blue-50/40 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-950">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+                      Gastos Pessoais
+                    </span>
+                    <div class="flex items-center gap-1 bg-white border border-blue-300 rounded-xl px-2 py-1">
+                      <input id="pctCasaPessoais" type="number" min="0" max="100" step="1" class="casa-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                      <span class="text-xs font-bold text-slate-500">%</span>
+                    </div>
+                  </div>
+                  <p id="valPoteCasaPessoais" class="text-lg font-extrabold text-blue-900 tabular-nums">R$ 0,00</p>
+                  <p class="text-[11px] text-slate-600 tabular-nums">
+                    Gasto: <strong id="gastoCasaPessoais">R$ 0,00</strong> • Resta: <strong id="restaCasaPessoais">R$ 0,00</strong>
+                  </p>
+                </div>
+
+                <!-- Pote 4 Casa -->
+                <div class="rounded-2xl border border-amber-200 p-3.5 bg-amber-50/50 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-950">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>
+                      Porquinho / Metas
+                    </span>
+                    <div class="flex items-center gap-1 bg-white border border-amber-300 rounded-xl px-2 py-1">
+                      <input id="pctCasaPorquinho" type="number" min="0" max="100" step="1" class="casa-pct w-10 text-right text-xs font-extrabold outline-none tabular-nums" />
+                      <span class="text-xs font-bold text-slate-500">%</span>
+                    </div>
+                  </div>
+                  <p id="valPoteCasaPorquinho" class="text-lg font-extrabold text-amber-900 tabular-nums">R$ 0,00</p>
+                  <p class="text-[11px] text-amber-900">Viagens, reforma ou metas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 2: LANÇAR VALORES E GASTOS (COM DATA + ATALHOS MANUAL)        -->
+      <!-- ================================================================= -->
+      <section id="aba-lancamentos" class="hidden space-y-6" aria-label="Lançamentos">
+
+        <!-- FORMULÁRIOS DO MODO GIRO & EMPRÉSTIMOS -->
+        <div id="lancamentosGiro" class="space-y-6">
+
+          <!-- Bloco 1: Entradas e Saídas do Giro -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-brand-900">
+                  1. Capital e Recebimentos (Giro &amp; Empréstimos)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Preencha os totais do mês separados entre ciclos de 24 dias e contratos mensais.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-abrir-manual-topico="24d"
+                class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold cursor-pointer"
+              >
+                Ajuda: Onde lançar?
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Caixa Inicial -->
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inCaixaInicial" class="text-xs font-extrabold text-brand-900">
+                    Caixa Inicial (Capital Base do Giro)
+                  </label>
+                  <button type="button" data-abrir-manual-topico="banco-reserva" class="text-[11px] font-bold text-teal-700 underline cursor-pointer">
+                    Tenho dinheiro no banco?
+                  </button>
+                </div>
+                <input
+                  id="inCaixaInicial"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0,00"
+                  class="giro-campo w-full bg-white border border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold tabular-nums outline-none"
+                />
+                <p class="text-[11px] text-slate-500">
+                  Capital base disponível para girar (não inclui reserva pessoal separada).
+                </p>
+              </div>
+
+              <!-- Capital Emprestado 24d -->
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                <label for="inCapitalEmprestado" class="block text-xs font-extrabold text-brand-900">
+                  Capital Emprestado no Mês (Ciclos 24d)
+                </label>
+                <input
+                  id="inCapitalEmprestado"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0,00"
+                  class="giro-campo w-full bg-white border border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold tabular-nums outline-none"
+                />
+                <p class="text-[11px] text-slate-500">
+                  Total que saiu para empréstimos de 24 dias no mês.
+                </p>
+              </div>
+
+              <!-- Capital Recebido 24d -->
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                <label for="inCapitalRecebido24d" class="block text-xs font-extrabold text-brand-900">
+                  Total Recebido das Parcelas de 24 Dias
+                </label>
+                <input
+                  id="inCapitalRecebido24d"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0,00"
+                  class="giro-campo w-full bg-white border border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold tabular-nums outline-none"
+                />
+                <p class="text-[11px] text-slate-500">
+                  Soma das parcelas recebidas dos contratos de 24 dias (não misture mensais aqui).
+                </p>
+              </div>
+
+              <!-- Recebimento Contratos Mensais -->
+              <div class="bg-teal-50/50 border border-teal-200 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-teal-950">
+                    Contratos Mensais (Separados dos 24d)
+                  </span>
+                  <button type="button" data-abrir-manual-topico="mensais" class="text-[11px] font-bold text-teal-800 underline cursor-pointer">
+                    Ver regra mensal
+                  </button>
+                </div>
+
+                <div>
+                  <label for="inTotalRecebidoMensal" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Total Recebido de Contratos Mensais (Principal + Juros)
+                  </label>
+                  <input
+                    id="inTotalRecebidoMensal"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0,00"
+                    class="giro-campo w-full bg-white border border-teal-300 focus:border-teal-600 rounded-xl px-3.5 py-2 text-sm font-extrabold tabular-nums outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="inPrincipalOriginalMensal" class="block text-[11px] font-bold text-slate-700 mb-1">
+                    Principal Original Emprestado nesses Mensais
+                  </label>
+                  <input
+                    id="inPrincipalOriginalMensal"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0,00"
+                    class="giro-campo w-full bg-white border border-teal-300 focus:border-teal-600 rounded-xl px-3.5 py-2 text-sm font-extrabold tabular-nums outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco 2: Lançar Gastos com Data (Modo Giro) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-brand-900">
+                  2. Registrar Gastos (Contas Fixas e Pessoais)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Informe descrição, data do pagamento, pote e valor para acompanhar seu saldo disponível.
+                </p>
+              </div>
+              <span id="totalListaGastosGiro" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold tabular-nums">
+                Total: R$ 0,00
+              </span>
+            </div>
+
+            <form id="formGastoGiro" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+              <div class="sm:col-span-4">
+                <label for="descGastoGiro" class="block text-[11px] font-bold text-slate-600 mb-1">Descrição</label>
+                <input
+                  id="descGastoGiro"
+                  type="text"
+                  required
+                  placeholder="Ex.: Faculdade, Internet, Passeio..."
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium outline-none"
+                />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label for="dataGastoGiro" class="block text-[11px] font-bold text-slate-600 mb-1">Data</label>
+                <input
+                  id="dataGastoGiro"
+                  type="date"
+                  required
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold outline-none tabular-nums"
+                />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label for="catGastoGiro" class="block text-[11px] font-bold text-slate-600 mb-1">Categoria (Pote)</label>
+                <select
+                  id="catGastoGiro"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold outline-none"
+                >
+                  <option value="Contas Fixas">Contas Fixas</option>
+                  <option value="Gastos Pessoais">Gastos Pessoais</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="valGastoGiro" class="block text-[11px] font-bold text-slate-600 mb-1">Valor (R$)</label>
+                <input
+                  id="valGastoGiro"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  required
+                  placeholder="0,00"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold tabular-nums outline-none"
+                />
+              </div>
+
+              <div class="sm:col-span-12 flex justify-end pt-1">
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                >
+                  + Adicionar Gasto
+                </button>
+              </div>
+            </form>
+
+            <div id="listaGastosGiro" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- FORMULÁRIOS DO MODO CASA & ORÇAMENTO -->
+        <div id="lancamentosCasa" class="hidden space-y-6">
+
+          <!-- Bloco 1: Renda da Casa -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-brand-900">
+                  1. Entradas e Renda da Casa no Mês
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Informe seu salário ou retirada principal e eventuais rendas extras do mês.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-abrir-manual-topico="modo-casa"
+                class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold cursor-pointer"
+              >
+                Ajuda: Modo Casa
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                <label for="inCasaRendaPrincipal" class="block text-xs font-extrabold text-brand-900">
+                  Renda Principal do Mês (Salário / Pró-labore)
+                </label>
+                <input
+                  id="inCasaRendaPrincipal"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0,00"
+                  class="casa-campo w-full bg-white border border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold tabular-nums outline-none"
+                />
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                <label for="inCasaRendasExtras" class="block text-xs font-extrabold text-brand-900">
+                  Rendas Extras no Mês (Bicos, Comissões, Outros)
+                </label>
+                <input
+                  id="inCasaRendasExtras"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0,00"
+                  class="casa-campo w-full bg-white border border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold tabular-nums outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco 2: Despesas da Casa com Data -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-brand-900">
+                  2. Registrar Despesas da Casa
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Lance contas fixas (aluguel, mercado, luz) e gastos pessoais com data.
+                </p>
+              </div>
+              <span id="totalListaGastosCasa" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold tabular-nums">
+                Total: R$ 0,00
+              </span>
+            </div>
+
+            <form id="formGastoCasa" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+              <div class="sm:col-span-4">
+                <label for="descGastoCasa" class="block text-[11px] font-bold text-slate-600 mb-1">Descrição</label>
+                <input
+                  id="descGastoCasa"
+                  type="text"
+                  required
+                  placeholder="Ex.: Aluguel, Supermercado, Lazer..."
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium outline-none"
+                />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label for="dataGastoCasa" class="block text-[11px] font-bold text-slate-600 mb-1">Data</label>
+                <input
+                  id="dataGastoCasa"
+                  type="date"
+                  required
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold outline-none tabular-nums"
+                />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label for="catGastoCasa" class="block text-[11px] font-bold text-slate-600 mb-1">Categoria (Pote)</label>
+                <select
+                  id="catGastoCasa"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold outline-none"
+                >
+                  <option value="Contas Fixas">Contas Fixas</option>
+                  <option value="Gastos Pessoais">Gastos Pessoais</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="valGastoCasa" class="block text-[11px] font-bold text-slate-600 mb-1">Valor (R$)</label>
+                <input
+                  id="valGastoCasa"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  required
+                  placeholder="0,00"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold tabular-nums outline-none"
+                />
+              </div>
+
+              <div class="sm:col-span-12 flex justify-end pt-1">
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                >
+                  + Adicionar Despesa
+                </button>
+              </div>
+            </form>
+
+            <div id="listaGastosCasa" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 3: HISTÓRICO 12 MESES (100% AUTOMÁTICO)                       -->
+      <!-- ================================================================= -->
+      <section id="aba-historico" class="hidden space-y-5" aria-label="Projeção Automática de 12 Meses">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 mb-1">
+                100% Automático • Atualiza em Tempo Real
+              </span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-brand-900">
+                Projeção Automática de 12 Meses
+              </h2>
+            </div>
+            <span id="badgeModoHistorico" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-brand-900 text-white text-xs font-extrabold">
+              Modo Giro &amp; Empréstimos
+            </span>
+          </div>
+
+          <p id="descHistoricoAutomatico" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>Totalmente automático:</strong> você não precisa digitar nada aqui. Assim que altera os números na aba Lançar Valores, os 12 meses são projetados automaticamente.
+          </p>
+
+          <!-- 3 KPIs do Acumulado em 12 Meses -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+              <span id="lblHistKpi1" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Lucro Total Projetado (12 Meses)</span>
+              <p id="histKpiLucro12" class="text-lg sm:text-xl font-extrabold text-teal-700 tabular-nums mt-1">R$ 0,00</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+              <span id="lblHistKpi2" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Caixa de Giro Final (Mês 12)</span>
+              <p id="histKpiCaixaFinal12" class="text-lg sm:text-xl font-extrabold text-brand-900 tabular-nums mt-1">R$ 0,00</p>
+            </div>
+            <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-3.5">
+              <span id="lblHistKpi3" class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Porquinho Acumulado (12 Meses)</span>
+              <p id="histKpiPorquinho12" class="text-lg sm:text-xl font-extrabold text-amber-800 tabular-nums mt-1">R$ 0,00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead id="cabecalhoTabelaHistorico"></thead>
+              <tbody id="corpoTabelaHistorico" class="divide-y divide-slate-100 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 4: MANUAL INTERATIVO (CLIQUE NA DÚVIDA NO MENU)               -->
+      <!-- ================================================================= -->
+      <section id="aba-manual" class="hidden space-y-5" aria-label="Manual Interativo">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-2">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+            Guia Rápido Passo a Passo
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-brand-900">
+            Manual Interativo do Cliente
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Toque na dúvida que você quer resolver no menu abaixo para abrir a explicação completa com exemplos reais e atalho direto para lançar.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Menu de Assuntos -->
+          <div id="menuTopicosManual" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 space-y-2"></div>
+
+          <!-- Tela de Explicação -->
+          <div id="painelTopicoManual" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 mt-8">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Caixa &amp; Lar Pro • Gestão de Giro, Empréstimos e Finanças da Casa</span>
+        <span>Assinatura mensal com 1º mês grátis (30 dias de teste)</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT COMPLETO E AUTOSSUFICIENTE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const CHAVE_CONTAS = 'clp_contas_v1';
+      const CHAVE_SESSAO = 'clp_sessao_v1';
+
+      function chaveDadosUsuario(email) {
+        return 'clp_dados_' + encodeURIComponent(String(email || 'demo').trim().toLowerCase());
+      }
+
+      function clonar(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function dataHojeISO() {
+        const agora = new Date();
+        const ano = agora.getFullYear();
+        const mes = String(agora.getMonth() + 1).padStart(2, '0');
+        const dia = String(agora.getDate()).padStart(2, '0');
+        return `${ano}-${mes}-${dia}`;
+      }
+
+      function formatarDataBR(dataISO) {
+        if (!dataISO || typeof dataISO !== 'string') return '';
+        const partes = dataISO.split('-');
+        if (partes.length !== 3) return dataISO;
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+      }
+
+      const DADOS_EXEMPLO = {
+        modoAtivo: 'giro',
+        abaAtiva: 'painel',
+        topicoManualAtivo: '24d',
+        inicioTesteISO: new Date().toISOString(),
+        giro: {
+          caixaInicial: 18000,
+          capitalEmprestado: 15290,
+          capitalRecebido24d: 17850,
+          totalRecebidoMensal: 2400,
+          principalOriginalMensal: 2000,
+          percentuais: {
+            fixas: 40,
+            reinvestir: 25,
+            pessoais: 20,
+            porquinho: 15,
+          },
+          gastos: [
+            { id: 'gg1', descricao: 'Mensalidade Faculdade', data: dataHojeISO(), categoria: 'Contas Fixas', valor: 480 },
+            { id: 'gg2', descricao: 'Taxa Mensal', data: dataHojeISO(), categoria: 'Contas Fixas', valor: 180 },
+            { id: 'gg3', descricao: 'Passeio Fim de Semana', data: dataHojeISO(), categoria: 'Gastos Pessoais', valor: 220 },
+          ],
+        },
+        casa: {
+          rendaPrincipal: 4200,
+          rendasExtras: 650,
+          percentuais: {
+            fixas: 40,
+            reserva: 25,
+            pessoais: 20,
+            porquinho: 15,
+          },
+          gastos: [
+            { id: 'gc1', descricao: 'Aluguel e Condomínio', data: dataHojeISO(), categoria: 'Contas Fixas', valor: 1200 },
+            { id: 'gc2', descricao: 'Supermercado do Mês', data: dataHojeISO(), categoria: 'Contas Fixas', valor: 720 },
+            { id: 'gc3', descricao: 'Lazer / Jantar', data: dataHojeISO(), categoria: 'Gastos Pessoais', valor: 210 },
+          ],
+        },
+      };
+
+      const DADOS_ZERADOS = {
+        modoAtivo: 'giro',
+        abaAtiva: 'painel',
+        topicoManualAtivo: '24d',
+        inicioTesteISO: new Date().toISOString(),
+        giro: {
+          caixaInicial: 0,
+          capitalEmprestado: 0,
+          capitalRecebido24d: 0,
+          totalRecebidoMensal: 0,
+          principalOriginalMensal: 0,
+          percentuais: { fixas: 40, reinvestir: 25, pessoais: 20, porquinho: 15 },
+          gastos: [],
+        },
+        casa: {
+          rendaPrincipal: 0,
+          rendasExtras: 0,
+          percentuais: { fixas: 40, reserva: 25, pessoais: 20, porquinho: 15 },
+          gastos: [],
+        },
+      };
+
+      const MANUAL_TOPICOS = [
+        {
+          id: '24d',
+          titulo: '1. Onde lançar empréstimos de 24 dias',
+          subtitulo: 'Saídas na rua e parcelas recebidas nos ciclos de 24d',
+          resumo:
+            'Nos empréstimos de 24 dias, tudo o que saiu para clientes no mês entra em "Capital Emprestado no Mês (Ciclos 24d)" e tudo o que voltou das parcelas de 24d entra em "Total Recebido das Parcelas de 24 Dias".',
+          passos: [
+            'Toque na aba "Lançar Valores" no topo da tela.',
+            'Digite o total emprestado no mês no campo "Capital Emprestado no Mês (Ciclos 24d)".',
+            'Digite o total das parcelas que entraram no campo "Total Recebido das Parcelas de 24 Dias".',
+          ],
+          exemplo:
+            'Exemplo: emprestou R$ 15.290,00 e recebeu R$ 17.850,00 nas parcelas de 24 dias. O lucro realizado dos 24d é R$ 2.560,00.',
+          irParaAba: 'lancamentos',
+          irParaModo: 'giro',
+        },
+        {
+          id: 'mensais',
+          titulo: '2. Onde lançar contratos mensais (ex.: R$ 400 e R$ 300)',
+          subtitulo: 'Nunca misture contratos mensais nos campos de 24 dias',
+          resumo:
+            'Contratos mensais têm um campo separado porque demoram mais meses para devolver o principal. Some todas as parcelas recebidas dos clientes mensais no mês e lance em "Total Recebido de Contratos Mensais".',
+          passos: [
+            'Não lance parcelas mensais no campo de 24 dias.',
+            'Some o que recebeu no mês dos clientes mensais (ex.: R$ 400 + R$ 300 = R$ 700,00) e digite em "Total Recebido de Contratos Mensais".',
+            'Informe logo abaixo o valor principal original que foi emprestado nesses contratos mensais.',
+          ],
+          exemplo:
+            'Exemplo: recebeu R$ 400,00 de um cliente e R$ 300,00 de outro. Digite R$ 700,00 em Total Recebido de Contratos Mensais.',
+          irParaAba: 'lancamentos',
+          irParaModo: 'giro',
+        },
+        {
+          id: 'exemplo-2000-2189',
+          titulo: '3. Exemplo: emprestou R$ 2.000 e recebeu R$ 700 ou R$ 2.189',
+          subtitulo: 'Trava que protege seu principal antes de liberar lucro',
+          resumo:
+            'Para você nunca gastar o dinheiro que precisa voltar para o giro como se fosse lucro, o sistema só libera lucro nos contratos mensais depois que o principal original é recuperado.',
+          passos: [
+            'Se emprestou R$ 2.000 e recebeu R$ 700 até agora: os R$ 700 voltam 100% para o Caixa de Giro e o lucro mensal fica R$ 0,00 por enquanto.',
+            'Se emprestou R$ 2.000 e já recebeu R$ 2.189 no acumulado: os primeiros R$ 2.000 recompõem o Caixa de Giro e apenas os R$ 189,00 excedentes entram como lucro real.',
+          ],
+          exemplo:
+            'Regra de ouro: Principal volta para girar; somente o excedente acima do principal vira lucro para dividir nos 4 potes.',
+          irParaAba: 'painel',
+          irParaModo: 'giro',
+        },
+        {
+          id: 'banco-reserva',
+          titulo: '4. Tenho R$ 6.000 no banco: entra ou fica fora?',
+          subtitulo: 'Diferença entre capital de giro disponível e reserva pessoal',
+          resumo:
+            'Dinheiro no banco nunca entra como lucro nem como recebimento. Ele só entra no "Caixa Inicial" se estiver disponível para girar nos empréstimos e ainda não tiver sido contado.',
+          passos: [
+            'Disponível para emprestar e ainda não contado: some dentro do Caixa Inicial.',
+            'Já contado dentro do Caixa Inicial digitado: não some novamente.',
+            'Guardado como reserva pessoal / porquinho separado: deixe fora do Caixa Inicial.',
+          ],
+          exemplo:
+            'Se você já tem R$ 18.000 de Caixa Inicial e os R$ 6.000 já estão ali dentro, mantenha R$ 18.000.',
+          irParaAba: 'lancamentos',
+          irParaModo: 'giro',
+        },
+        {
+          id: 'potes-40-25-20-15',
+          titulo: '5. Como funciona o Gráfico de Pizza e os 4 Potes',
+          subtitulo: '40% Contas Fixas • 25% Giro • 20% Pessoais • 15% Porquinho',
+          resumo:
+            'Todo lucro líquido realizado (ou renda da casa) é dividido automaticamente em 4 potes, com gráfico de pizza em tempo real para você enxergar para onde cada real vai.',
+          passos: [
+            '40% Contas Fixas: compromissos mensais como faculdade, taxas e contas.',
+            '25% Reinvestir no Giro: fica no caixa para aumentar o volume de empréstimos.',
+            '20% Gastos Pessoais: dinheiro livre para lazer e uso pessoal.',
+            '15% Porquinho / Reserva: guardado separadamente fora do risco.',
+          ],
+          exemplo:
+            'Você pode alterar qualquer porcentagem diretamente na Visão Geral ou clicar em "Padrão 40/25/20/15" para voltar ao modelo original.',
+          irParaAba: 'painel',
+          irParaModo: 'giro',
+        },
+        {
+          id: 'gastos-data',
+          titulo: '6. Como lançar gastos com data e acompanhar o saldo',
+          subtitulo: 'Controle de Contas Fixas e Gastos Pessoais',
+          resumo:
+            'Na aba "Lançar Valores", você registra cada gasto com descrição, data, categoria (Contas Fixas ou Gastos Pessoais) e valor. O aplicativo desconta do pote correspondente automaticamente.',
+          passos: [
+            'Abra "Lançar Valores" e vá até o bloco 2 (Registrar Gastos).',
+            'Preencha descrição, data, pote e valor e toque em "+ Adicionar Gasto".',
+            'Confira na "Visão Geral" quanto já gastou e quanto ainda resta no pote.',
+          ],
+          exemplo:
+            'Assim você sabe exatamente até onde pode gastar no mês sem mexer no dinheiro do giro ou do porquinho.',
+          irParaAba: 'lancamentos',
+          irParaModo: 'giro',
+        },
+        {
+          id: 'modo-casa',
+          titulo: '7. Como usar o Modo Casa & Orçamento',
+          subtitulo: 'Organização financeira familiar para assinantes',
+          resumo:
+            'No topo do aplicativo, toque em "Casa & Orçamento" para alternar o painel para finanças familiares, onde você lança salário, rendas extras e despesas da casa.',
+          passos: [
+            'Toque em "Casa & Orçamento" no seletor superior.',
+            'Lance a Renda Principal e Rendas Extras na aba "Lançar Valores".',
+            'Registre as contas da casa e acompanhe o gráfico de pizza e o saldo restante.',
+          ],
+          exemplo:
+            'Ideal para clientes que querem organizar o orçamento doméstico com a mesma clareza dos 4 potes.',
+          irParaAba: 'painel',
+          irParaModo: 'casa',
+        },
+        {
+          id: 'historico-auto',
+          titulo: '8. Como funciona a aba 12 Meses Auto',
+          subtitulo: 'Projeção 100% automática sem precisar digitar nada',
+          resumo:
+            'A aba "12 Meses Auto" calcula automaticamente a evolução dos próximos 12 meses com base nos seus lançamentos atuais, somando o reinvestimento no Caixa de Giro e o acúmulo no Porquinho.',
+          passos: [
+            'Preencha normalmente os valores do mês atual na aba "Lançar Valores".',
+            'Toque em "12 Meses Auto" para ver mês a mês quanto seu caixa e seu porquinho crescem em 1 ano.',
+          ],
+          exemplo:
+            'Funciona automaticamente tanto no Modo Giro & Empréstimos quanto no Modo Casa & Orçamento.',
+          irParaAba: 'historico',
+          irParaModo: 'giro',
+        },
+      ];
+
+      let sessaoAtual = null;
+      let dadosUsuario = clonar(DADOS_EXEMPLO);
+
+      function carregarContas() {
+        try {
+          const bruto = localStorage.getItem(CHAVE_CONTAS);
+          return bruto ? JSON.parse(bruto) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function salvarContas(lista) {
+        try {
+          localStorage.setItem(CHAVE_CONTAS, JSON.stringify(lista));
+        } catch (e) {}
+      }
+
+      function carregarSessao() {
+        try {
+          const bruto = localStorage.getItem(CHAVE_SESSAO);
+          return bruto ? JSON.parse(bruto) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function salvarSessao(sessao) {
+        try {
+          if (sessao) localStorage.setItem(CHAVE_SESSAO, JSON.stringify(sessao));
+          else localStorage.removeItem(CHAVE_SESSAO);
+        } catch (e) {}
+      }
+
+      function carregarDadosUsuario(email, perfilPadrao) {
+        try {
+          const bruto = localStorage.getItem(chaveDadosUsuario(email));
+          if (bruto) {
+            const parsed = JSON.parse(bruto);
+            const base = clonar(DADOS_EXEMPLO);
+            return {
+              ...base,
+              ...parsed,
+              giro: {
+                ...base.giro,
+                ...(parsed.giro || {}),
+                percentuais: { ...base.giro.percentuais, ...((parsed.giro && parsed.giro.percentuais) || {}) },
+                gastos: Array.isArray(parsed.giro && parsed.giro.gastos) ? parsed.giro.gastos : base.giro.gastos,
+              },
+              casa: {
+                ...base.casa,
+                ...(parsed.casa || {}),
+                percentuais: { ...base.casa.percentuais, ...((parsed.casa && parsed.casa.percentuais) || {}) },
+                gastos: Array.isArray(parsed.casa && parsed.casa.gastos) ? parsed.casa.gastos : base.casa.gastos,
+              },
+            };
+          }
+        } catch (e) {}
+
+        const inicial = clonar(DADOS_EXEMPLO);
+        if (perfilPadrao === 'casa') inicial.modoAtivo = 'casa';
+        return inicial;
+      }
+
+      function salvarDadosUsuario(email, dados) {
+        try {
+          localStorage.setItem(chaveDadosUsuario(email), JSON.stringify(dados));
+          const elStatus = document.getElementById('statusSalvamento');
+          if (elStatus) {
+            elStatus.textContent = 'Salvo agora';
+            setTimeout(() => {
+              elStatus.textContent = 'Salvo automaticamente';
+            }, 1300);
+          }
+        } catch (e) {}
+      }
+
+      function num(valor) {
+        const n = Number(valor);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+      }
+
+      function formatarBRL(valor) {
+        const v = Number.isFinite(Number(valor)) ? Number(valor) : 0;
+        return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function escapeHtml(texto) {
+        return String(texto || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function calcularResumoGiro(g) {
+        const caixaInicial = num(g.caixaInicial);
+        const emprestado = num(g.capitalEmprestado);
+        const recebido24d = num(g.capitalRecebido24d);
+        const recebidoMensal = num(g.totalRecebidoMensal);
+        const principalMensal = num(g.principalOriginalMensal);
+
+        const lucro24d = Math.max(0, recebido24d - emprestado);
+        const principalVoltaGiro = Math.min(recebidoMensal, principalMensal);
+        const lucroMensal = Math.max(0, recebidoMensal - principalMensal);
+        const lucroTotal = lucro24d + lucroMensal;
+
+        const pFixas = num(g.percentuais.fixas);
+        const pReinv = num(g.percentuais.reinvestir);
+        const pPess = num(g.percentuais.pessoais);
+        const pPorq = num(g.percentuais.porquinho);
+        const somaPct = pFixas + pReinv + pPess + pPorq;
+
+        const poteFixas = lucroTotal * (pFixas / 100);
+        const poteReinv = lucroTotal * (pReinv / 100);
+        const potePess = lucroTotal * (pPess / 100);
+        const potePorq = lucroTotal * (pPorq / 100);
+
+        const novoCaixaGiro = caixaInicial + principalVoltaGiro + poteReinv;
+        const totalRetirar = poteFixas + potePess + potePorq;
+
+        let gastoFixas = 0;
+        let gastoPessoais = 0;
+        (g.gastos || []).forEach((item) => {
+          if (item.categoria === 'Contas Fixas') gastoFixas += num(item.valor);
+          else gastoPessoais += num(item.valor);
+        });
+
+        return {
+          caixaInicial,
+          emprestado,
+          recebido24d,
+          recebidoMensal,
+          principalMensal,
+          lucro24d,
+          principalVoltaGiro,
+          lucroMensal,
+          lucroTotal,
+          somaPct,
+          poteFixas,
+          poteReinv,
+          potePess,
+          potePorq,
+          novoCaixaGiro,
+          totalRetirar,
+          gastoFixas,
+          gastoPessoais,
+          saldoFixas: poteFixas - gastoFixas,
+          saldoPessoais: potePess - gastoPessoais,
+        };
+      }
+
+      function calcularResumoCasa(c) {
+        const rendaPrincipal = num(c.rendaPrincipal);
+        const rendasExtras = num(c.rendasExtras);
+        const rendaTotal = rendaPrincipal + rendasExtras;
+
+        const pFixas = num(c.percentuais.fixas);
+        const pRes = num(c.percentuais.reserva);
+        const pPess = num(c.percentuais.pessoais);
+        const pPorq = num(c.percentuais.porquinho);
+        const somaPct = pFixas + pRes + pPess + pPorq;
+
+        const poteFixas = rendaTotal * (pFixas / 100);
+        const poteReserva = rendaTotal * (pRes / 100);
+        const potePess = rendaTotal * (pPess / 100);
+        const potePorq = rendaTotal * (pPorq / 100);
+
+        let gastoFixas = 0;
+        let gastoPessoais = 0;
+        (c.gastos || []).forEach((item) => {
+          if (item.categoria === 'Contas Fixas') gastoFixas += num(item.valor);
+          else gastoPessoais += num(item.valor);
+        });
+
+        const totalGasto = gastoFixas + gastoPessoais;
+        const saldoRestante = rendaTotal - totalGasto;
+
+        return {
+          rendaPrincipal,
+          rendasExtras,
+          rendaTotal,
+          somaPct,
+          poteFixas,
+          poteReserva,
+          potePess,
+          potePorq,
+          gastoFixas,
+          gastoPessoais,
+          totalGasto,
+          saldoRestante,
+          restaFixas: poteFixas - gastoFixas,
+          restaPessoais: potePess - gastoPessoais,
+        };
+      }
+
+      // Gráfico de Pizza SVG
+      function polarParaCartesiano(cx, cy, raio, anguloGraus) {
+        const rad = ((anguloGraus - 90) * Math.PI) / 180.0;
+        return {
+          x: cx + raio * Math.cos(rad),
+          y: cy + raio * Math.sin(rad),
+        };
+      }
+
+      function descreverFatiaPizza(cx, cy, raio, anguloInicio, anguloFim) {
+        const inicio = polarParaCartesiano(cx, cy, raio, anguloFim);
+        const fim = polarParaCartesiano(cx, cy, raio, anguloInicio);
+        const arcoGrande = anguloFim - anguloInicio <= 180 ? '0' : '1';
+        return [
+          'M', cx, cy,
+          'L', inicio.x.toFixed(2), inicio.y.toFixed(2),
+          'A', raio, raio, 0, arcoGrande, 0, fim.x.toFixed(2), fim.y.toFixed(2),
+          'Z',
+        ].join(' ');
+      }
+
+      function renderizarPizzaPotes(svgId, totalId, baseValor, fatias) {
+        const svg = document.getElementById(svgId);
+        const elTotal = document.getElementById(totalId);
+        if (!svg || !elTotal) return;
+
+        elTotal.textContent = formatarBRL(baseValor);
+
+        const somaPct = fatias.reduce((acc, f) => acc + num(f.pct), 0);
+        let pathsHtml = '';
+
+        if (somaPct <= 0) {
+          pathsHtml = `<circle cx="80" cy="80" r="68" fill="#E2E8F0" />`;
+        } else {
+          let anguloAtual = 0;
+          fatias.forEach((f) => {
+            const p = num(f.pct);
+            if (p <= 0) return;
+            const anguloFatia = (p / somaPct) * 360;
+            if (anguloFatia >= 359.9) {
+              pathsHtml += `<circle cx="80" cy="80" r="68" fill="${f.cor}" />`;
+            } else {
+              const d = descreverFatiaPizza(80, 80, 68, anguloAtual, anguloAtual + anguloFatia);
+              pathsHtml += `<path d="${d}" fill="${f.cor}" stroke="#FFFFFF" stroke-width="2" />`;
+            }
+            anguloAtual += anguloFatia;
+          });
+        }
+
+        pathsHtml += `
+          <circle cx="80" cy="80" r="34" fill="#FFFFFF" />
+          <text x="80" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">TOTAL</text>
+          <text x="80" y="90" text-anchor="middle" font-size="10" font-weight="800" fill="#0D212A">${Math.round(somaPct)}%</text>
+        `;
+        svg.innerHTML = pathsHtml;
+      }
+
+      function renderizarPainel() {
+        const modo = dadosUsuario.modoAtivo;
+        const rGiro = calcularResumoGiro(dadosUsuario.giro);
+        const rCasa = calcularResumoCasa(dadosUsuario.casa);
+
+        const tagModo = document.getElementById('tagModoAtivo');
+        const descModo = document.getElementById('descModoAtivo');
+        const painelGiro = document.getElementById('painelConteudoGiro');
+        const painelCasa = document.getElementById('painelConteudoCasa');
+
+        if (modo === 'giro') {
+          tagModo.textContent = 'Modo Giro & Empréstimos';
+          descModo.textContent =
+            'Separa capital de giro e principal devolvido do lucro real realizado nos ciclos de 24 dias e contratos mensais.';
+          painelGiro.classList.remove('hidden');
+          painelCasa.classList.add('hidden');
+        } else {
+          tagModo.textContent = 'Modo Casa & Orçamento';
+          descModo.textContent =
+            'Divide a renda mensal da casa nos 4 potes e acompanha contas fixas e gastos pessoais.';
+          painelGiro.classList.add('hidden');
+          painelCasa.classList.remove('hidden');
+        }
+
+        // KPIs Giro
+        document.getElementById('giroKpiLucroTotal').textContent = formatarBRL(rGiro.lucroTotal);
+        document.getElementById('giroKpiDetalheLucro').textContent =
+          `24d: ${formatarBRL(rGiro.lucro24d)} + Mensais: ${formatarBRL(rGiro.lucroMensal)}`;
+        document.getElementById('giroKpiNovoCaixa').textContent = formatarBRL(rGiro.novoCaixaGiro);
+        document.getElementById('giroKpiDetalheCaixa').textContent =
+          `Inicial (${formatarBRL(rGiro.caixaInicial)}) + Principal (${formatarBRL(rGiro.principalVoltaGiro)}) + Reinv. (${formatarBRL(rGiro.poteReinv)})`;
+        document.getElementById('giroKpiPrincipalVolta').textContent = formatarBRL(rGiro.principalVoltaGiro);
+        document.getElementById('giroKpiJurosMensais').textContent =
+          `Juros / Lucro Mensais: ${formatarBRL(rGiro.lucroMensal)}`;
+
+        const alertaProt = document.getElementById('alertaProtecaoGiro');
+        if (rGiro.recebidoMensal > 0 && rGiro.recebidoMensal <= rGiro.principalMensal) {
+          alertaProt.innerHTML = `<strong>Trava de Proteção Ativa nos Mensais:</strong> Você recebeu <strong>${formatarBRL(rGiro.recebidoMensal)}</strong> de contratos mensais cujo principal original é <strong>${formatarBRL(rGiro.principalMensal)}</strong>. Como o principal ainda está sendo recuperado, 100% desse valor volta para o Caixa de Giro e <strong>R$ 0,00</strong> entra como lucro antecipado.`;
+        } else if (rGiro.recebidoMensal > rGiro.principalMensal) {
+          alertaProt.innerHTML = `<strong>Principal Recuperado + Lucro Liberado:</strong> Dos <strong>${formatarBRL(rGiro.recebidoMensal)}</strong> recebidos em contratos mensais, <strong>${formatarBRL(rGiro.principalVoltaGiro)}</strong> recompõem o seu Caixa de Giro e <strong>${formatarBRL(rGiro.lucroMensal)}</strong> excedentes entram no Lucro Líquido Realizado.`;
+        } else {
+          alertaProt.innerHTML = `<strong>Capital Protegido:</strong> O Caixa Inicial de <strong>${formatarBRL(rGiro.caixaInicial)}</strong> não entra na divisão de lucros. Apenas o lucro líquido realizado acima do capital emprestado é dividido nos 4 potes.`;
+        }
+
+        document.getElementById('valPoteGiroFixas').textContent = formatarBRL(rGiro.poteFixas);
+        document.getElementById('valPoteGiroReinvestir').textContent = formatarBRL(rGiro.poteReinv);
+        document.getElementById('valPoteGiroPessoais').textContent = formatarBRL(rGiro.potePess);
+        document.getElementById('valPoteGiroPorquinho').textContent = formatarBRL(rGiro.potePorq);
+
+        const badgeSomaGiro = document.getElementById('badgeSomaGiro');
+        badgeSomaGiro.textContent = `Soma: ${rGiro.somaPct}%`;
+        badgeSomaGiro.className =
+          rGiro.somaPct === 100
+            ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-teal-50 text-teal-800 border border-teal-200 tabular-nums'
+            : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-800 border border-amber-300 tabular-nums';
+
+        renderizarPizzaPotes(
+          'graficoPizzaGiro',
+          'legendaTotalPizzaGiro',
+          rGiro.lucroTotal,
+          [
+            { pct: dadosUsuario.giro.percentuais.fixas, cor: '#0D212A' },
+            { pct: dadosUsuario.giro.percentuais.reinvestir, cor: '#0D9488' },
+            { pct: dadosUsuario.giro.percentuais.pessoais, cor: '#2563EB' },
+            { pct: dadosUsuario.giro.percentuais.porquinho, cor: '#D97706' },
+          ]
+        );
+
+        document.getElementById('giroResumoManter').textContent = formatarBRL(
+          rGiro.principalVoltaGiro + rGiro.poteReinv
+        );
+        document.getElementById('giroResumoRetirar').textContent = formatarBRL(rGiro.totalRetirar);
+        document.getElementById('giroResumoGastoFixas').textContent =
+          `${formatarBRL(rGiro.gastoFixas)} / Resta: ${formatarBRL(rGiro.saldoFixas)}`;
+        document.getElementById('giroResumoGastoPessoais').textContent =
+          `${formatarBRL(rGiro.gastoPessoais)} / Resta: ${formatarBRL(rGiro.saldoPessoais)}`;
+
+        // KPIs Casa
+        document.getElementById('casaKpiRendaTotal').textContent = formatarBRL(rCasa.rendaTotal);
+        document.getElementById('casaKpiDetalheRenda').textContent =
+          `Principal: ${formatarBRL(rCasa.rendaPrincipal)} + Extras: ${formatarBRL(rCasa.rendasExtras)}`;
+        document.getElementById('casaKpiTotalGasto').textContent = formatarBRL(rCasa.totalGasto);
+        document.getElementById('casaKpiSaldoRestante').textContent = formatarBRL(rCasa.saldoRestante);
+
+        const elStatusCasa = document.getElementById('casaKpiStatus');
+        if (rCasa.saldoRestante >= 0) {
+          elStatusCasa.textContent = 'Dentro do orçamento mensal';
+          elStatusCasa.className = 'text-xs font-semibold text-teal-700';
+        } else {
+          elStatusCasa.textContent = 'Atenção: despesas acima da renda do mês';
+          elStatusCasa.className = 'text-xs font-semibold text-rose-600';
+        }
+
+        document.getElementById('valPoteCasaFixas').textContent = formatarBRL(rCasa.poteFixas);
+        document.getElementById('gastoCasaFixas').textContent = formatarBRL(rCasa.gastoFixas);
+        document.getElementById('restaCasaFixas').textContent = formatarBRL(rCasa.restaFixas);
+
+        document.getElementById('valPoteCasaReserva').textContent = formatarBRL(rCasa.poteReserva);
+
+        document.getElementById('valPoteCasaPessoais').textContent = formatarBRL(rCasa.potePess);
+        document.getElementById('gastoCasaPessoais').textContent = formatarBRL(rCasa.gastoPessoais);
+        document.getElementById('restaCasaPessoais').textContent = formatarBRL(rCasa.restaPessoais);
+
+        document.getElementById('valPoteCasaPorquinho').textContent = formatarBRL(rCasa.potePorq);
+
+        const badgeSomaCasa = document.getElementById('badgeSomaCasa');
+        badgeSomaCasa.textContent = `Soma: ${rCasa.somaPct}%`;
+        badgeSomaCasa.className =
+          rCasa.somaPct === 100
+            ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-teal-50 text-teal-800 border border-teal-200 tabular-nums'
+            : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-800 border border-amber-300 tabular-nums';
+
+        renderizarPizzaPotes(
+          'graficoPizzaCasa',
+          'legendaTotalPizzaCasa',
+          rCasa.rendaTotal,
+          [
+            { pct: dadosUsuario.casa.percentuais.fixas, cor: '#0D212A' },
+            { pct: dadosUsuario.casa.percentuais.reserva, cor: '#0D9488' },
+            { pct: dadosUsuario.casa.percentuais.pessoais, cor: '#2563EB' },
+            { pct: dadosUsuario.casa.percentuais.porquinho, cor: '#D97706' },
+          ]
+        );
+      }
+
+      function renderizarListasGastos() {
+        const modo = dadosUsuario.modoAtivo;
+        const lancGiro = document.getElementById('lancamentosGiro');
+        const lancCasa = document.getElementById('lancamentosCasa');
+
+        if (modo === 'giro') {
+          lancGiro.classList.remove('hidden');
+          lancCasa.classList.add('hidden');
+        } else {
+          lancGiro.classList.add('hidden');
+          lancCasa.classList.remove('hidden');
+        }
+
+        const listaG = document.getElementById('listaGastosGiro');
+        const totalElG = document.getElementById('totalListaGastosGiro');
+        listaG.innerHTML = '';
+        let totalG = 0;
+
+        if (!dadosUsuario.giro.gastos.length) {
+          listaG.innerHTML =
+            '<p class="py-6 text-center text-xs text-slate-500">Nenhum gasto registrado no Modo Giro ainda.</p>';
+        } else {
+          dadosUsuario.giro.gastos.forEach((item) => {
+            totalG += num(item.valor);
+            const dataFmt = item.data ? ` • ${formatarDataBR(item.data)}` : '';
+            const row = document.createElement('div');
+            row.className = 'py-2.5 flex items-center justify-between gap-2';
+            row.innerHTML = `
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.descricao)}</p>
+                <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(item.categoria)}${escapeHtml(dataFmt)}</span>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <strong class="text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums">${formatarBRL(item.valor)}</strong>
+                <button type="button" data-del-giro="${escapeHtml(item.id)}" class="px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer">
+                  Excluir
+                </button>
+              </div>
+            `;
+            listaG.appendChild(row);
+          });
+        }
+        totalElG.textContent = `Total: ${formatarBRL(totalG)}`;
+
+        const listaC = document.getElementById('listaGastosCasa');
+        const totalElC = document.getElementById('totalListaGastosCasa');
+        listaC.innerHTML = '';
+        let totalC = 0;
+
+        if (!dadosUsuario.casa.gastos.length) {
+          listaC.innerHTML =
+            '<p class="py-6 text-center text-xs text-slate-500">Nenhuma despesa registrada no Modo Casa ainda.</p>';
+        } else {
+          dadosUsuario.casa.gastos.forEach((item) => {
+            totalC += num(item.valor);
+            const dataFmt = item.data ? ` • ${formatarDataBR(item.data)}` : '';
+            const row = document.createElement('div');
+            row.className = 'py-2.5 flex items-center justify-between gap-2';
+            row.innerHTML = `
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.descricao)}</p>
+                <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(item.categoria)}${escapeHtml(dataFmt)}</span>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <strong class="text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums">${formatarBRL(item.valor)}</strong>
+                <button type="button" data-del-casa="${escapeHtml(item.id)}" class="px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 cursor-pointer">
+                  Excluir
+                </button>
+              </div>
+            `;
+            listaC.appendChild(row);
+          });
+        }
+        totalElC.textContent = `Total: ${formatarBRL(totalC)}`;
+
+        const qtd =
+          modo === 'giro' ? dadosUsuario.giro.gastos.length : dadosUsuario.casa.gastos.length;
+        document.getElementById('badgeQtdLancamentos').textContent = String(qtd);
+      }
+
+      function renderizarHistorico12() {
+        const thead = document.getElementById('cabecalhoTabelaHistorico');
+        const tbody = document.getElementById('corpoTabelaHistorico');
+        if (!thead || !tbody) return;
+
+        const modo = dadosUsuario.modoAtivo;
+        const badgeModo = document.getElementById('badgeModoHistorico');
+        const descHist = document.getElementById('descHistoricoAutomatico');
+        const lbl1 = document.getElementById('lblHistKpi1');
+        const lbl2 = document.getElementById('lblHistKpi2');
+        const lbl3 = document.getElementById('lblHistKpi3');
+
+        if (modo === 'casa') {
+          if (badgeModo) badgeModo.textContent = 'Modo Casa & Orçamento';
+          if (descHist) {
+            descHist.innerHTML =
+              '<strong>Totalmente automático:</strong> projeção de 12 meses da renda familiar e do acúmulo automático da Reserva e do Porquinho.';
+          }
+          if (lbl1) lbl1.textContent = 'Renda Total Projetada (12 Meses)';
+          if (lbl2) lbl2.textContent = 'Reserva Acumulada (12 Meses)';
+          if (lbl3) lbl3.textContent = 'Porquinho Acumulado (12 Meses)';
+
+          thead.innerHTML = `
+            <tr class="bg-brand-900 text-white">
+              <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Mês</th>
+              <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Renda Mensal</th>
+              <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Contas Fixas (Pote)</th>
+              <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Gastos Pessoais (Pote)</th>
+              <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Reserva Acum.</th>
+              <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Porquinho Acum.</th>
+            </tr>
+          `;
+
+          const rCasa = calcularResumoCasa(dadosUsuario.casa);
+          let reservaAcum = 0;
+          let porqAcum = 0;
+          let rendaTotal12 = 0;
+
+          const linhasHtml = [];
+          for (let m = 1; m <= 12; m++) {
+            reservaAcum += rCasa.poteReserva;
+            porqAcum += rCasa.potePorq;
+            rendaTotal12 += rCasa.rendaTotal;
+
+            linhasHtml.push(`
+              <tr class="${m === 1 ? 'bg-teal-50/40' : 'hover:bg-slate-50'}">
+                <td class="py-2.5 px-3.5 font-extrabold text-brand-900 whitespace-nowrap">
+                  Mês ${String(m).padStart(2, '0')} ${m === 1 ? '(Atual)' : ''}
+                </td>
+                <td class="py-2.5 px-3.5 font-bold text-slate-900 whitespace-nowrap">${formatarBRL(rCasa.rendaTotal)}</td>
+                <td class="py-2.5 px-3.5 font-semibold text-slate-700 whitespace-nowrap">${formatarBRL(rCasa.poteFixas)}</td>
+                <td class="py-2.5 px-3.5 font-semibold text-slate-700 whitespace-nowrap">${formatarBRL(rCasa.potePess)}</td>
+                <td class="py-2.5 px-3.5 font-extrabold text-teal-700 whitespace-nowrap">${formatarBRL(reservaAcum)}</td>
+                <td class="py-2.5 px-3.5 font-extrabold text-amber-800 whitespace-nowrap">${formatarBRL(porqAcum)}</td>
+              </tr>
+            `);
+          }
+          tbody.innerHTML = linhasHtml.join('');
+
+          document.getElementById('histKpiLucro12').textContent = formatarBRL(rendaTotal12);
+          document.getElementById('histKpiCaixaFinal12').textContent = formatarBRL(reservaAcum);
+          document.getElementById('histKpiPorquinho12').textContent = formatarBRL(porqAcum);
+          return;
+        }
+
+        // Modo Giro 100% Automático
+        if (badgeModo) badgeModo.textContent = 'Modo Giro & Empréstimos';
+        if (descHist) {
+          descHist.innerHTML =
+            '<strong>Totalmente automático:</strong> você não precisa digitar nada aqui. Os 12 meses são calculados na hora a partir dos seus lançamentos, somando o reinvestimento no Caixa de Giro e o acúmulo no Porquinho.';
+        }
+        if (lbl1) lbl1.textContent = 'Lucro Total Projetado (12 Meses)';
+        if (lbl2) lbl2.textContent = 'Caixa de Giro Final (Mês 12)';
+        if (lbl3) lbl3.textContent = 'Porquinho Acumulado (12 Meses)';
+
+        thead.innerHTML = `
+          <tr class="bg-brand-900 text-white">
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Mês</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Emprestado</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Recebido Total</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Lucro do Mês</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Reinvestido (+Giro)</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Caixa Giro Acum.</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Porquinho Acum.</th>
+          </tr>
+        `;
+
+        const g = dadosUsuario.giro;
+        const rGiro = calcularResumoGiro(g);
+        const caixaInicialBase = num(g.caixaInicial);
+        const empBase = num(g.capitalEmprestado);
+        const recTotalM1 = num(g.capitalRecebido24d) + num(g.totalRecebidoMensal);
+        const taxaRetornoSobreCaixa = caixaInicialBase > 0 ? rGiro.lucroTotal / caixaInicialBase : 0;
+
+        const pctReinv = num(g.percentuais.reinvestir) / 100;
+        const pctPorq = num(g.percentuais.porquinho) / 100;
+
+        let caixaAcumulado = caixaInicialBase;
+        let porquinhoAcumulado = 0;
+        let lucroTotal12 = 0;
+
+        const linhasGiroHtml = [];
+        for (let m = 1; m <= 12; m++) {
+          let empMes = empBase;
+          let recMes = recTotalM1;
+          let lucroMes = rGiro.lucroTotal;
+
+          if (m === 1) {
+            caixaAcumulado += rGiro.principalVoltaGiro;
+          } else {
+            const fatorCrescimento = caixaInicialBase > 0 ? caixaAcumulado / caixaInicialBase : 1;
+            empMes = empBase * fatorCrescimento;
+            lucroMes = caixaAcumulado * taxaRetornoSobreCaixa;
+            recMes = empMes + lucroMes;
+          }
+
+          const reinvestidoMes = lucroMes * pctReinv;
+          const porqMes = lucroMes * pctPorq;
+
+          caixaAcumulado += reinvestidoMes;
+          porquinhoAcumulado += porqMes;
+          lucroTotal12 += lucroMes;
+
+          linhasGiroHtml.push(`
+            <tr class="${m === 1 ? 'bg-teal-50/40' : 'hover:bg-slate-50'}">
+              <td class="py-2.5 px-3.5 font-extrabold text-brand-900 whitespace-nowrap">
+                Mês ${String(m).padStart(2, '0')} ${m === 1 ? '(Atual)' : ''}
+              </td>
+              <td class="py-2.5 px-3.5 font-semibold text-slate-700 whitespace-nowrap">${formatarBRL(empMes)}</td>
+              <td class="py-2.5 px-3.5 font-semibold text-slate-700 whitespace-nowrap">${formatarBRL(recMes)}</td>
+              <td class="py-2.5 px-3.5 font-extrabold text-teal-700 whitespace-nowrap">${formatarBRL(lucroMes)}</td>
+              <td class="py-2.5 px-3.5 font-bold text-teal-800 whitespace-nowrap">+ ${formatarBRL(reinvestidoMes)}</td>
+              <td class="py-2.5 px-3.5 font-extrabold text-brand-900 whitespace-nowrap">${formatarBRL(caixaAcumulado)}</td>
+              <td class="py-2.5 px-3.5 font-extrabold text-amber-800 whitespace-nowrap">${formatarBRL(porquinhoAcumulado)}</td>
+            </tr>
+          `);
+        }
+
+        tbody.innerHTML = linhasGiroHtml.join('');
+
+        document.getElementById('histKpiLucro12').textContent = formatarBRL(lucroTotal12);
+        document.getElementById('histKpiCaixaFinal12').textContent = formatarBRL(caixaAcumulado);
+        document.getElementById('histKpiPorquinho12').textContent = formatarBRL(porquinhoAcumulado);
+      }
+
+      function renderizarManual() {
+        const menu = document.getElementById('menuTopicosManual');
+        const painel = document.getElementById('painelTopicoManual');
+        if (!menu || !painel) return;
+
+        const ativoId = dadosUsuario.topicoManualAtivo || MANUAL_TOPICOS[0].id;
+        const topicoAtual = MANUAL_TOPICOS.find((t) => t.id === ativoId) || MANUAL_TOPICOS[0];
+
+        menu.innerHTML = MANUAL_TOPICOS.map((t) => {
+          const selecionado = t.id === topicoAtual.id;
+          return `
+            <button
+              type="button"
+              data-topico-manual="${escapeHtml(t.id)}"
+              class="w-full text-left px-3.5 py-3 rounded-2xl border transition cursor-pointer ${
+                selecionado
+                  ? 'bg-brand-900 text-white border-brand-900 shadow-xs'
+                  : 'bg-slate-50 hover:bg-teal-50/70 text-slate-800 border-slate-200'
+              }"
+            >
+              <p class="text-xs sm:text-sm font-extrabold leading-snug">${escapeHtml(t.titulo)}</p>
+              <p class="text-[11px] mt-0.5 ${selecionado ? 'text-teal-300' : 'text-slate-500'}">${escapeHtml(t.subtitulo)}</p>
+            </button>
+          `;
+        }).join('');
+
+        painel.innerHTML = `
+          <div class="space-y-2 border-b border-slate-100 pb-4">
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+              Explicação Completa
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-brand-900">
+              ${escapeHtml(topicoAtual.titulo)}
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-500">
+              ${escapeHtml(topicoAtual.subtitulo)}
+            </p>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            ${escapeHtml(topicoAtual.resumo)}
+          </p>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-900">
+              Como Fazer na Prática
+            </h4>
+            <ol class="space-y-2">
+              ${topicoAtual.passos
+                .map(
+                  (p, idx) => `
+                    <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs sm:text-sm text-slate-800">
+                      <span class="w-5 h-5 rounded-full bg-brand-900 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                      <span>${escapeHtml(p)}</span>
+                    </li>
+                  `
+                )
+                .join('')}
+            </ol>
+          </div>
+
+          <div class="rounded-2xl bg-teal-50 border border-teal-200 p-4 text-xs sm:text-sm text-teal-950 leading-relaxed">
+            <strong>Exemplo real:</strong> ${escapeHtml(topicoAtual.exemplo)}
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="button"
+              id="btnIrPraticarTopico"
+              class="px-4 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
+            >
+              Ir para ${topicoAtual.irParaAba === 'lancamentos' ? 'Lançar Valores' : topicoAtual.irParaAba === 'historico' ? '12 Meses Auto' : 'Visão Geral'}
+            </button>
+          </div>
+        `;
+
+        const btnPraticar = document.getElementById('btnIrPraticarTopico');
+        if (btnPraticar) {
+          btnPraticar.addEventListener('click', () => {
+            if (topicoAtual.irParaModo) dadosUsuario.modoAtivo = topicoAtual.irParaModo;
+            dadosUsuario.abaAtiva = topicoAtual.irParaAba || 'painel';
+            salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+            renderizarTudo();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      }
+
+      function sincronizarInputsComEstado() {
+        const g = dadosUsuario.giro;
+        document.getElementById('inCaixaInicial').value = g.caixaInicial || '';
+        document.getElementById('inCapitalEmprestado').value = g.capitalEmprestado || '';
+        document.getElementById('inCapitalRecebido24d').value = g.capitalRecebido24d || '';
+        document.getElementById('inTotalRecebidoMensal').value = g.totalRecebidoMensal || '';
+        document.getElementById('inPrincipalOriginalMensal').value = g.principalOriginalMensal || '';
+
+        document.getElementById('pctGiroFixas').value = g.percentuais.fixas;
+        document.getElementById('pctGiroReinvestir').value = g.percentuais.reinvestir;
+        document.getElementById('pctGiroPessoais').value = g.percentuais.pessoais;
+        document.getElementById('pctGiroPorquinho').value = g.percentuais.porquinho;
+
+        const c = dadosUsuario.casa;
+        document.getElementById('inCasaRendaPrincipal').value = c.rendaPrincipal || '';
+        document.getElementById('inCasaRendasExtras').value = c.rendasExtras || '';
+
+        document.getElementById('pctCasaFixas').value = c.percentuais.fixas;
+        document.getElementById('pctCasaReserva').value = c.percentuais.reserva;
+        document.getElementById('pctCasaPessoais').value = c.percentuais.pessoais;
+        document.getElementById('pctCasaPorquinho').value = c.percentuais.porquinho;
+
+        const hoje = dataHojeISO();
+        const elDataGiro = document.getElementById('dataGastoGiro');
+        const elDataCasa = document.getElementById('dataGastoCasa');
+        if (elDataGiro && !elDataGiro.value) elDataGiro.value = hoje;
+        if (elDataCasa && !elDataCasa.value) elDataCasa.value = hoje;
+      }
+
+      function atualizarNavegacaoEModos() {
+        const modo = dadosUsuario.modoAtivo;
+        const aba = dadosUsuario.abaAtiva;
+
+        const btnGiro = document.getElementById('btnModoGiro');
+        const btnCasa = document.getElementById('btnModoCasa');
+
+        if (modo === 'giro') {
+          btnGiro.className =
+            'px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap bg-teal-400 text-brand-950 shadow-xs';
+          btnCasa.className =
+            'px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white';
+        } else {
+          btnCasa.className =
+            'px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap bg-teal-400 text-brand-950 shadow-xs';
+          btnGiro.className =
+            'px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap text-slate-300 hover:text-white';
+        }
+
+        ['painel', 'lancamentos', 'historico', 'manual'].forEach((nomeAba) => {
+          const sec = document.getElementById('aba-' + nomeAba);
+          if (sec) {
+            if (nomeAba === aba) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.nav-aba-btn').forEach((btn) => {
+          const alvo = btn.getAttribute('data-aba');
+          if (alvo === aba) {
+            btn.className =
+              'nav-aba-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 bg-white text-brand-900 shadow-xs';
+          } else {
+            btn.className =
+              'nav-aba-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5';
+          }
+        });
+      }
+
+      function renderizarTudo() {
+        atualizarNavegacaoEModos();
+        renderizarPainel();
+        renderizarListasGastos();
+        renderizarHistorico12();
+        renderizarManual();
+      }
+
+      function exibirAviso(texto, tipo = 'ok', mostrarConfirmarZerar = false) {
+        const wrap = document.getElementById('avisoSistema');
+        const box = document.getElementById('avisoSistemaBox');
+        const txt = document.getElementById('avisoSistemaTexto');
+        const btnZerar = document.getElementById('btnConfirmarZerar');
+
+        txt.textContent = texto;
+        wrap.classList.remove('hidden');
+
+        if (tipo === 'erro') {
+          box.className =
+            'rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3 border shadow-xs bg-rose-50 border-rose-200 text-rose-900';
+        } else {
+          box.className =
+            'rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3 border shadow-xs bg-teal-50 border-teal-200 text-teal-950';
+        }
+
+        if (mostrarConfirmarZerar) btnZerar.classList.remove('hidden');
+        else btnZerar.classList.add('hidden');
+      }
+
+      function fecharAviso() {
+        document.getElementById('avisoSistema').classList.add('hidden');
+        document.getElementById('btnConfirmarZerar').classList.add('hidden');
+      }
+
+      function entrarNoApp(sessao) {
+        sessaoAtual = sessao;
+        salvarSessao(sessao);
+
+        dadosUsuario = carregarDadosUsuario(sessao.email, sessao.perfilInicial);
+
+        const inicio = new Date(sessao.inicioTesteISO || dadosUsuario.inicioTesteISO || Date.now());
+        const diffDias = Math.floor((Date.now() - inicio.getTime()) / (1000 * 60 * 60 * 24));
+        const diasRestantes = Math.max(1, 30 - diffDias);
+
+        document.getElementById('badgeContaAtiva').textContent =
+          `${sessao.nome || 'Assinante'} (${sessao.email})`;
+        document.getElementById('badgeDiasTeste').textContent =
+          `• ${diasRestantes} dias restantes no 1º mês grátis`;
+
+        document.getElementById('telaEntrada').classList.add('hidden');
+        document.getElementById('appPrincipal').classList.remove('hidden');
+
+        sincronizarInputsComEstado();
+        renderizarTudo();
+      }
+
+      function sairDoApp() {
+        sessaoAtual = null;
+        salvarSessao(null);
+        document.getElementById('appPrincipal').classList.add('hidden');
+        document.getElementById('telaEntrada').classList.remove('hidden');
+      }
+
+      function mostrarAlertaAuth(mensagem, erro = false) {
+        const el = document.getElementById('alertaAuth');
+        el.textContent = mensagem;
+        el.classList.remove('hidden');
+        el.className = erro
+          ? 'rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border bg-rose-50 border-rose-200 text-rose-900'
+          : 'rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border bg-teal-50 border-teal-200 text-teal-950';
+      }
+
+      function inicializarEventos() {
+        const abaEntrar = document.getElementById('abaAuthEntrar');
+        const abaCriar = document.getElementById('abaAuthCriar');
+        const formEntrar = document.getElementById('formEntrar');
+        const formCriar = document.getElementById('formCriarConta');
+
+        abaEntrar.addEventListener('click', () => {
+          abaEntrar.className =
+            'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-brand-900 text-white shadow-xs';
+          abaCriar.className =
+            'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-white';
+          formEntrar.classList.remove('hidden');
+          formCriar.classList.add('hidden');
+          document.getElementById('alertaAuth').classList.add('hidden');
+        });
+
+        abaCriar.addEventListener('click', () => {
+          abaCriar.className =
+            'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-teal-600 text-white shadow-xs';
+          abaEntrar.className =
+            'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-white';
+          formCriar.classList.remove('hidden');
+          formEntrar.classList.add('hidden');
+          document.getElementById('alertaAuth').classList.add('hidden');
+        });
+
+        document.getElementById('btnDemoRapida').addEventListener('click', () => {
+          entrarNoApp({
+            nome: 'Conta Demonstração',
+            email: 'demo@caixaelar.app',
+            perfilInicial: 'giro',
+            inicioTesteISO: new Date().toISOString(),
+          });
+        });
+
+        formEntrar.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+          const senha = document.getElementById('loginSenha').value;
+
+          const contas = carregarContas();
+          const conta = contas.find((c) => c.email === email);
+
+          if (!conta) {
+            mostrarAlertaAuth(
+              'E-mail ainda não cadastrado. Clique em "Criar Conta (1 Mês Grátis)" para começar.',
+              true
+            );
+            return;
+          }
+
+          if (conta.senha !== senha) {
+            mostrarAlertaAuth('Senha incorreta. Tente novamente.', true);
+            return;
+          }
+
+          entrarNoApp({
+            nome: conta.nome,
+            email: conta.email,
+            perfilInicial: conta.perfilInicial || 'giro',
+            inicioTesteISO: conta.inicioTesteISO || new Date().toISOString(),
+          });
+        });
+
+        formCriar.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nome = document.getElementById('cadNome').value.trim();
+          const email = document.getElementById('cadEmail').value.trim().toLowerCase();
+          const senha = document.getElementById('cadSenha').value;
+          const perfilInicial = document.getElementById('cadPerfilInicial').value;
+
+          if (!nome || !email || senha.length < 4) {
+            mostrarAlertaAuth('Preencha nome, e-mail válido e senha com pelo menos 4 caracteres.', true);
+            return;
+          }
+
+          const contas = carregarContas();
+          if (contas.some((c) => c.email === email)) {
+            mostrarAlertaAuth('Este e-mail já está cadastrado. Use a aba "Entrar na Conta".', true);
+            return;
+          }
+
+          const novaConta = {
+            nome,
+            email,
+            senha,
+            perfilInicial,
+            inicioTesteISO: new Date().toISOString(),
+          };
+          contas.push(novaConta);
+          salvarContas(contas);
+
+          entrarNoApp(novaConta);
+        });
+
+        document.getElementById('btnSairConta').addEventListener('click', sairDoApp);
+
+        document.getElementById('btnModoGiro').addEventListener('click', () => {
+          dadosUsuario.modoAtivo = 'giro';
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarTudo();
+        });
+
+        document.getElementById('btnModoCasa').addEventListener('click', () => {
+          dadosUsuario.modoAtivo = 'casa';
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarTudo();
+        });
+
+        document.querySelectorAll('.nav-aba-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            dadosUsuario.abaAtiva = btn.getAttribute('data-aba');
+            salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+            renderizarTudo();
+          });
+        });
+
+        document.getElementById('btnIrLancamentosDoPainel').addEventListener('click', () => {
+          dadosUsuario.abaAtiva = 'lancamentos';
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarTudo();
+        });
+
+        document.getElementById('btnIrManualDoPainel').addEventListener('click', () => {
+          dadosUsuario.abaAtiva = 'manual';
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarTudo();
+        });
+
+        function acaoRestaurarExemplo() {
+          const modoAtual = dadosUsuario.modoAtivo;
+          const abaAtual = dadosUsuario.abaAtiva;
+          dadosUsuario = clonar(DADOS_EXEMPLO);
+          dadosUsuario.modoAtivo = modoAtual;
+          dadosUsuario.abaAtiva = abaAtual;
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          sincronizarInputsComEstado();
+          renderizarTudo();
+          exibirAviso('Dados de exemplo restaurados com sucesso.');
+        }
+
+        document.getElementById('btnRestaurarExemploDesk').addEventListener('click', acaoRestaurarExemplo);
+        document.getElementById('btnRestaurarExemploMob').addEventListener('click', acaoRestaurarExemplo);
+
+        function acaoPedirZerar() {
+          exibirAviso(
+            'Deseja zerar todos os campos e gastos para lançar seus próprios valores?',
+            'erro',
+            true
+          );
+        }
+
+        document.getElementById('btnZerarDadosDesk').addEventListener('click', acaoPedirZerar);
+        document.getElementById('btnZerarDadosMob').addEventListener('click', acaoPedirZerar);
+
+        document.getElementById('btnConfirmarZerar').addEventListener('click', () => {
+          const modoAtual = dadosUsuario.modoAtivo;
+          const abaAtual = dadosUsuario.abaAtiva;
+          dadosUsuario = clonar(DADOS_ZERADOS);
+          dadosUsuario.modoAtivo = modoAtual;
+          dadosUsuario.abaAtiva = abaAtual;
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          sincronizarInputsComEstado();
+          renderizarTudo();
+          fecharAviso();
+          exibirAviso('Todos os dados foram zerados.');
+        });
+
+        document.getElementById('btnFecharAviso').addEventListener('click', fecharAviso);
+
+        function atualizarCamposGiro() {
+          dadosUsuario.giro.caixaInicial = num(document.getElementById('inCaixaInicial').value);
+          dadosUsuario.giro.capitalEmprestado = num(document.getElementById('inCapitalEmprestado').value);
+          dadosUsuario.giro.capitalRecebido24d = num(document.getElementById('inCapitalRecebido24d').value);
+          dadosUsuario.giro.totalRecebidoMensal = num(document.getElementById('inTotalRecebidoMensal').value);
+          dadosUsuario.giro.principalOriginalMensal = num(document.getElementById('inPrincipalOriginalMensal').value);
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarPainel();
+          renderizarHistorico12();
+        }
+
+        document.querySelectorAll('.giro-campo').forEach((inp) => {
+          inp.addEventListener('input', atualizarCamposGiro);
+        });
+
+        function atualizarPctGiro() {
+          dadosUsuario.giro.percentuais.fixas = num(document.getElementById('pctGiroFixas').value);
+          dadosUsuario.giro.percentuais.reinvestir = num(document.getElementById('pctGiroReinvestir').value);
+          dadosUsuario.giro.percentuais.pessoais = num(document.getElementById('pctGiroPessoais').value);
+          dadosUsuario.giro.percentuais.porquinho = num(document.getElementById('pctGiroPorquinho').value);
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarPainel();
+          renderizarHistorico12();
+        }
+
+        document.querySelectorAll('.giro-pct').forEach((inp) => {
+          inp.addEventListener('input', atualizarPctGiro);
+        });
+
+        document.getElementById('btnPadraoPotesGiro').addEventListener('click', () => {
+          dadosUsuario.giro.percentuais = { fixas: 40, reinvestir: 25, pessoais: 20, porquinho: 15 };
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          sincronizarInputsComEstado();
+          renderizarPainel();
+          renderizarHistorico12();
+        });
+
+        function atualizarCamposCasa() {
+          dadosUsuario.casa.rendaPrincipal = num(document.getElementById('inCasaRendaPrincipal').value);
+          dadosUsuario.casa.rendasExtras = num(document.getElementById('inCasaRendasExtras').value);
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarPainel();
+          renderizarHistorico12();
+        }
+
+        document.querySelectorAll('.casa-campo').forEach((inp) => {
+          inp.addEventListener('input', atualizarCamposCasa);
+        });
+
+        function atualizarPctCasa() {
+          dadosUsuario.casa.percentuais.fixas = num(document.getElementById('pctCasaFixas').value);
+          dadosUsuario.casa.percentuais.reserva = num(document.getElementById('pctCasaReserva').value);
+          dadosUsuario.casa.percentuais.pessoais = num(document.getElementById('pctCasaPessoais').value);
+          dadosUsuario.casa.percentuais.porquinho = num(document.getElementById('pctCasaPorquinho').value);
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarPainel();
+          renderizarHistorico12();
+        }
+
+        document.querySelectorAll('.casa-pct').forEach((inp) => {
+          inp.addEventListener('input', atualizarPctCasa);
+        });
+
+        document.getElementById('btnPadraoPotesCasa').addEventListener('click', () => {
+          dadosUsuario.casa.percentuais = { fixas: 40, reserva: 25, pessoais: 20, porquinho: 15 };
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          sincronizarInputsComEstado();
+          renderizarPainel();
+          renderizarHistorico12();
+        });
+
+        document.getElementById('formGastoGiro').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const desc = document.getElementById('descGastoGiro').value.trim();
+          const data = document.getElementById('dataGastoGiro').value || dataHojeISO();
+          const cat = document.getElementById('catGastoGiro').value;
+          const val = parseFloat(document.getElementById('valGastoGiro').value);
+
+          if (!desc || !Number.isFinite(val) || val <= 0) {
+            exibirAviso('Preencha a descrição e um valor maior que zero.', 'erro');
+            return;
+          }
+
+          dadosUsuario.giro.gastos.unshift({
+            id: 'gg_' + Date.now(),
+            descricao: desc,
+            data: data,
+            categoria: cat,
+            valor: val,
+          });
+
+          document.getElementById('descGastoGiro').value = '';
+          document.getElementById('valGastoGiro').value = '';
+          document.getElementById('dataGastoGiro').value = dataHojeISO();
+
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarTudo();
+          exibirAviso(`Gasto "${desc}" (${formatarDataBR(data)}) salvo em ${cat}.`);
+        });
+
+        document.getElementById('formGastoCasa').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const desc = document.getElementById('descGastoCasa').value.trim();
+          const data = document.getElementById('dataGastoCasa').value || dataHojeISO();
+          const cat = document.getElementById('catGastoCasa').value;
+          const val = parseFloat(document.getElementById('valGastoCasa').value);
+
+          if (!desc || !Number.isFinite(val) || val <= 0) {
+            exibirAviso('Preencha a descrição e um valor maior que zero.', 'erro');
+            return;
+          }
+
+          dadosUsuario.casa.gastos.unshift({
+            id: 'gc_' + Date.now(),
+            descricao: desc,
+            data: data,
+            categoria: cat,
+            valor: val,
+          });
+
+          document.getElementById('descGastoCasa').value = '';
+          document.getElementById('valGastoCasa').value = '';
+          document.getElementById('dataGastoCasa').value = dataHojeISO();
+
+          salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+          renderizarTudo();
+          exibirAviso(`Despesa "${desc}" (${formatarDataBR(data)}) salva em ${cat}.`);
+        });
+
+        document.body.addEventListener('click', (e) => {
+          const btnDelGiro = e.target.closest('[data-del-giro]');
+          if (btnDelGiro) {
+            const id = btnDelGiro.getAttribute('data-del-giro');
+            dadosUsuario.giro.gastos = dadosUsuario.giro.gastos.filter((x) => x.id !== id);
+            salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+            renderizarTudo();
+            return;
+          }
+
+          const btnDelCasa = e.target.closest('[data-del-casa]');
+          if (btnDelCasa) {
+            const id = btnDelCasa.getAttribute('data-del-casa');
+            dadosUsuario.casa.gastos = dadosUsuario.casa.gastos.filter((x) => x.id !== id);
+            salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+            renderizarTudo();
+            return;
+          }
+
+          const btnTopico = e.target.closest('[data-topico-manual]');
+          if (btnTopico) {
+            dadosUsuario.topicoManualAtivo = btnTopico.getAttribute('data-topico-manual');
+            salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+            renderizarManual();
+            return;
+          }
+
+          const btnAbrirManual = e.target.closest('[data-abrir-manual-topico]');
+          if (btnAbrirManual) {
+            dadosUsuario.topicoManualAtivo = btnAbrirManual.getAttribute('data-abrir-manual-topico');
+            dadosUsuario.abaAtiva = 'manual';
+            salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+            renderizarTudo();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+
+      window.addEventListener('load', () => {
+        inicializarEventos();
+        const sessaoSalva = carregarSessao();
+        if (sessaoSalva && sessaoSalva.email) {
+          entrarNoApp(sessaoSalva);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
