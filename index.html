@@ -81,13 +81,13 @@
           </div>
 
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Feito para quem precisa separar o capital de giro do lucro real nos empréstimos (24 dias e mensais) e para quem quer organizar o orçamento familiar sem complicação.
+            Feito para quem precisa separar o capital de giro do lucro real nos empréstimos (24 dias e mensais), evitar dupla contagem no caixa e organizar o orçamento familiar sem complicação.
           </p>
 
           <div class="space-y-2.5 pt-1 text-xs text-slate-100">
             <div class="flex items-start gap-3 bg-white/5 rounded-2xl p-3 border border-white/10">
               <span class="font-extrabold text-teal-300 shrink-0">01</span>
-              <span><strong>Proteção de Capital:</strong> o dinheiro emprestado que volta não se mistura com lucro disponível para gastar.</span>
+              <span><strong>Proteção de Capital sem Dupla Contagem:</strong> ciclos de 24d e contratos mensais ficam separados, com trava de lucro até cobrir o principal.</span>
             </div>
             <div class="flex items-start gap-3 bg-white/5 rounded-2xl p-3 border border-white/10">
               <span class="font-extrabold text-teal-300 shrink-0">02</span>
@@ -95,7 +95,7 @@
             </div>
             <div class="flex items-start gap-3 bg-white/5 rounded-2xl p-3 border border-white/10">
               <span class="font-extrabold text-teal-300 shrink-0">03</span>
-              <span><strong>12 Meses Automáticos + Manual Interativo:</strong> projeção anual automática e guia clicável para tirar dúvidas na hora.</span>
+              <span><strong>12 Meses Automáticos + Manual Interativo:</strong> projeção anual encadeada com giro ajustável e guia clicável para tirar dúvidas na hora.</span>
             </div>
           </div>
         </div>
@@ -478,9 +478,9 @@
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
-              <span class="text-xs font-bold text-slate-500">Novo Caixa de Giro (Próximo Mês)</span>
+              <span class="text-xs font-bold text-slate-500">Novo Caixa de Giro (Sem Duplicidade)</span>
               <p id="giroKpiNovoCaixa" class="text-2xl sm:text-3xl font-extrabold text-brand-900 tabular-nums">R$ 0,00</p>
-              <p id="giroKpiDetalheCaixa" class="text-xs text-slate-500 tabular-nums">Inicial + Principal + Reinvestimento</p>
+              <p id="giroKpiDetalheCaixa" class="text-xs text-slate-500 tabular-nums">Caixa Inicial + Reinvestimento (25% Lucro)</p>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-1">
@@ -492,7 +492,7 @@
 
           <!-- Aviso de Proteção de Capital -->
           <div id="alertaProtecaoGiro" class="rounded-2xl bg-teal-50/80 border border-teal-200 p-4 text-xs sm:text-sm text-teal-950 leading-relaxed">
-            <strong>Capital Protegido:</strong> o Caixa Inicial não entra na divisão de lucros.
+            <strong>Capital Protegido:</strong> o Caixa Inicial não entra na divisão de lucros e não sofre dupla contagem.
           </div>
 
           <!-- Divisão dos 4 Potes + Gráfico de Pizza -->
@@ -562,7 +562,7 @@
                       </div>
                     </div>
                     <p id="valPoteGiroReinvestir" class="text-lg font-extrabold text-teal-800 tabular-nums">R$ 0,00</p>
-                    <p class="text-[11px] text-teal-800">Fica no caixa para crescer o giro</p>
+                    <p class="text-[11px] text-teal-800">Soma ao Caixa Inicial para crescer o giro</p>
                   </div>
 
                   <!-- Pote 3 -->
@@ -601,7 +601,7 @@
                 <!-- Resumo de Saldos vs Gastos -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
                   <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-                    <span class="font-bold text-slate-600">Manter no Giro (Principal + Reinv.):</span>
+                    <span class="font-bold text-slate-600">Manter no Giro (Inicial + Reinv.):</span>
                     <strong id="giroResumoManter" class="font-extrabold text-brand-900 tabular-nums">R$ 0,00</strong>
                   </div>
                   <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
@@ -772,7 +772,7 @@
                   1. Capital e Recebimentos (Giro &amp; Empréstimos)
                 </h2>
                 <p class="text-xs text-slate-500">
-                  Preencha os totais do mês separados entre ciclos de 24 dias e contratos mensais.
+                  Preencha os totais do mês separados entre ciclos de 24 dias e contratos mensais (sem duplicar valores).
                 </p>
               </div>
               <button
@@ -791,8 +791,8 @@
                   <label for="inCaixaInicial" class="text-xs font-extrabold text-brand-900">
                     Caixa Inicial (Capital Base do Giro)
                   </label>
-                  <button type="button" data-abrir-manual-topico="banco-reserva" class="text-[11px] font-bold text-teal-700 underline cursor-pointer">
-                    Tenho dinheiro no banco?
+                  <button type="button" data-abrir-manual-topico="novo-caixa-sem-duplicar" class="text-[11px] font-bold text-teal-700 underline cursor-pointer">
+                    Por que sem somar devolução?
                   </button>
                 </div>
                 <input
@@ -804,14 +804,14 @@
                   class="giro-campo w-full bg-white border border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold tabular-nums outline-none"
                 />
                 <p class="text-[11px] text-slate-500">
-                  Capital base disponível para girar (não inclui reserva pessoal separada).
+                  Capital base atual. O Novo Caixa de Giro soma apenas o reinvestimento de lucro (25%), evitando dupla contagem.
                 </p>
               </div>
 
               <!-- Capital Emprestado 24d -->
               <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
                 <label for="inCapitalEmprestado" class="block text-xs font-extrabold text-brand-900">
-                  Capital Emprestado no Mês (Ciclos 24d)
+                  Capital Emprestado no Mês (Apenas Ciclos 24d)
                 </label>
                 <input
                   id="inCapitalEmprestado"
@@ -822,7 +822,7 @@
                   class="giro-campo w-full bg-white border border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold tabular-nums outline-none"
                 />
                 <p class="text-[11px] text-slate-500">
-                  Total que saiu para empréstimos de 24 dias no mês.
+                  Informe apenas os empréstimos de 24 dias úteis. Contratos mensais ficam no bloco separado à direita.
                 </p>
               </div>
 
@@ -1107,13 +1107,29 @@
                 Projeção Automática de 12 Meses
               </h2>
             </div>
-            <span id="badgeModoHistorico" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-brand-900 text-white text-xs font-extrabold">
-              Modo Giro &amp; Empréstimos
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="controleTaxaGiroWrap" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+                <label for="inTaxaGiroProj" class="text-[11px] font-extrabold text-slate-700 whitespace-nowrap">
+                  Giro Mensal (Mês 02+):
+                </label>
+                <input
+                  id="inTaxaGiroProj"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="1"
+                  class="w-12 bg-white border border-slate-300 rounded-lg px-1.5 py-0.5 text-right text-xs font-extrabold tabular-nums outline-none"
+                />
+                <span class="text-xs font-bold text-slate-500">%</span>
+              </div>
+              <span id="badgeModoHistorico" class="px-3.5 py-2 rounded-xl bg-brand-900 text-white text-xs font-extrabold">
+                Modo Giro &amp; Empréstimos
+              </span>
+            </div>
           </div>
 
           <p id="descHistoricoAutomatico" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            <strong>Totalmente automático:</strong> você não precisa digitar nada aqui. Assim que altera os números na aba Lançar Valores, os 12 meses são projetados automaticamente.
+            <strong>Totalmente automático:</strong> o Mês 01 espelha a base lançada (sem duplicar mensais e com trava de lucro até cobrir o principal), e do Mês 02 ao Mês 12 a tabela projeta o giro encadeado sobre o Caixa Inicial (padrão 80%, ajustável acima).
           </p>
 
           <!-- 3 KPIs do Acumulado em 12 Meses -->
@@ -1223,6 +1239,7 @@
           capitalRecebido24d: 17850,
           totalRecebidoMensal: 2400,
           principalOriginalMensal: 2000,
+          taxaGiroProjecao: 80,
           percentuais: {
             fixas: 40,
             reinvestir: 25,
@@ -1263,6 +1280,7 @@
           capitalRecebido24d: 0,
           totalRecebidoMensal: 0,
           principalOriginalMensal: 0,
+          taxaGiroProjecao: 80,
           percentuais: { fixas: 40, reinvestir: 25, pessoais: 20, porquinho: 15 },
           gastos: [],
         },
@@ -1277,17 +1295,17 @@
       const MANUAL_TOPICOS = [
         {
           id: '24d',
-          titulo: '1. Onde lançar empréstimos de 24 dias',
+          titulo: '1. Onde lançar empréstimos de 24 dias (sem duplicar)',
           subtitulo: 'Saídas na rua e parcelas recebidas nos ciclos de 24d',
           resumo:
-            'Nos empréstimos de 24 dias, tudo o que saiu para clientes no mês entra em "Capital Emprestado no Mês (Ciclos 24d)" e tudo o que voltou das parcelas de 24d entra em "Total Recebido das Parcelas de 24 Dias".',
+            'Em "Capital Emprestado no Mês (Apenas Ciclos 24d)", informe somente o capital dos ciclos de 24 dias úteis. Os contratos mensais ficam em campo separado para não inflar o custo dos 24d nem duplicar valores.',
           passos: [
             'Toque na aba "Lançar Valores" no topo da tela.',
-            'Digite o total emprestado no mês no campo "Capital Emprestado no Mês (Ciclos 24d)".',
-            'Digite o total das parcelas que entraram no campo "Total Recebido das Parcelas de 24 Dias".',
+            'Digite apenas o capital dos ciclos de 24 dias em "Capital Emprestado no Mês (Apenas Ciclos 24d)".',
+            'Digite o total das parcelas que entraram em "Total Recebido das Parcelas de 24 Dias".',
           ],
           exemplo:
-            'Exemplo: emprestou R$ 15.290,00 e recebeu R$ 17.850,00 nas parcelas de 24 dias. O lucro realizado dos 24d é R$ 2.560,00.',
+            'Exemplo: emprestou R$ 10.101,00 nos ciclos de 24 dias e R$ 4.189,00 nos contratos mensais. O total na rua é R$ 14.290,00 (e não R$ 18.479,00 com soma duplicada).',
           irParaAba: 'lancamentos',
           irParaModo: 'giro',
         },
@@ -1308,34 +1326,34 @@
           irParaModo: 'giro',
         },
         {
-          id: 'exemplo-2000-2189',
-          titulo: '3. Exemplo: emprestou R$ 2.000 e recebeu R$ 700 ou R$ 2.189',
-          subtitulo: 'Trava que protege seu principal antes de liberar lucro',
+          id: 'novo-caixa-sem-duplicar',
+          titulo: '3. Por que Novo Caixa de Giro soma Inicial + Reinvestimento?',
+          subtitulo: 'Evitando dupla contagem de devoluções já inclusas no saldo',
           resumo:
-            'Para você nunca gastar o dinheiro que precisa voltar para o giro como se fosse lucro, o sistema só libera lucro nos contratos mensais depois que o principal original é recuperado.',
+            'Quando o saldo bancário informado como Caixa Inicial já reflete o dinheiro disponível em conta, somar por fora novamente os recebimentos já contabilizados inflaria o caixa artificialmente. Por isso o Novo Caixa de Giro soma o Caixa Inicial à parcela reinvestida do lucro (25%).',
           passos: [
-            'Se emprestou R$ 2.000 e recebeu R$ 700 até agora: os R$ 700 voltam 100% para o Caixa de Giro e o lucro mensal fica R$ 0,00 por enquanto.',
-            'Se emprestou R$ 2.000 e já recebeu R$ 2.189 no acumulado: os primeiros R$ 2.000 recompõem o Caixa de Giro e apenas os R$ 189,00 excedentes entram como lucro real.',
+            'Informe em Caixa Inicial o capital base disponível sem duplicar devoluções já incluídas nele.',
+            'Quando houver lucro líquido realizado, 25% (ou o percentual configurado no pote Reinvestir no Giro) soma automaticamente ao Novo Caixa de Giro.',
+            'Enquanto o lucro estiver em R$ 0,00 (fase de recuperação), o Novo Caixa de Giro mantém o valor base sem distorção.',
           ],
           exemplo:
-            'Regra de ouro: Principal volta para girar; somente o excedente acima do principal vira lucro para dividir nos 4 potes.',
+            'Se o Caixa Inicial é R$ 8.755,19 e o lucro realizado do mês é R$ 0,00, o Novo Caixa de Giro permanece R$ 8.755,19.',
           irParaAba: 'painel',
           irParaModo: 'giro',
         },
         {
-          id: 'banco-reserva',
-          titulo: '4. Tenho R$ 6.000 no banco: entra ou fica fora?',
-          subtitulo: 'Diferença entre capital de giro disponível e reserva pessoal',
+          id: 'exemplo-2000-2189',
+          titulo: '4. Por que Lucro e Potes ficam R$ 0,00 antes de cobrir o capital?',
+          subtitulo: 'Trava de proteção que impede gastar capital de giro como lucro',
           resumo:
-            'Dinheiro no banco nunca entra como lucro nem como recebimento. Ele só entra no "Caixa Inicial" se estiver disponível para girar nos empréstimos e ainda não tiver sido contado.',
+            'A trava de proteção só libera lucro quando o valor recebido supera o capital investido. Enquanto o que voltou ainda não ultrapassou o capital emprestado, o lucro fica em R$ 0,00 e os 4 potes ficam zerados para proteger o giro.',
           passos: [
-            'Disponível para emprestar e ainda não contado: some dentro do Caixa Inicial.',
-            'Já contado dentro do Caixa Inicial digitado: não some novamente.',
-            'Guardado como reserva pessoal / porquinho separado: deixe fora do Caixa Inicial.',
+            'No Mês 01 da projeção (ou quando recebido < emprestado), a diferença bruta não vira lucro negativo nem lucro fictício: fica travada em R$ 0,00.',
+            'Assim que os recebimentos superam o capital emprestado, o excedente vira lucro real e alimenta os 4 potes.',
           ],
           exemplo:
-            'Se você já tem R$ 18.000 de Caixa Inicial e os R$ 6.000 já estão ali dentro, mantenha R$ 18.000.',
-          irParaAba: 'lancamentos',
+            'Emprestou R$ 2.000 e recebeu R$ 700: os R$ 700 protegem o caixa e o lucro fica R$ 0,00. Recebeu R$ 2.189: os R$ 2.000 recompõem o principal e R$ 189,00 entram como lucro.',
+          irParaAba: 'painel',
           irParaModo: 'giro',
         },
         {
@@ -1389,16 +1407,17 @@
         },
         {
           id: 'historico-auto',
-          titulo: '8. Como funciona a aba 12 Meses Auto',
-          subtitulo: 'Projeção 100% automática sem precisar digitar nada',
+          titulo: '8. De onde vêm os 80% de giro e como funciona o 12 Meses Auto',
+          subtitulo: 'Mês 01 espelha a base atual; Mês 02+ projeta giro encadeado',
           resumo:
-            'A aba "12 Meses Auto" calcula automaticamente a evolução dos próximos 12 meses com base nos seus lançamentos atuais, somando o reinvestimento no Caixa de Giro e o acúmulo no Porquinho.',
+            'Na aba "12 Meses Auto", o Mês 01 parte dos seus lançamentos reais (com trava de lucro se ainda estiver recuperando capital), enquanto do Mês 02 ao Mês 12 o sistema projeta novos giros usando uma taxa ajustável (padrão 80% do Caixa Inicial) e encadeando o Caixa Final de cada mês como Caixa Inicial do próximo.',
           passos: [
-            'Preencha normalmente os valores do mês atual na aba "Lançar Valores".',
-            'Toque em "12 Meses Auto" para ver mês a mês quanto seu caixa e seu porquinho crescem em 1 ano.',
+            'No Mês 01, o sistema mostra o retrato atual sem duplicar contratos mensais.',
+            'A partir do Mês 02, aplica a taxa de giro configurada (padrão 80% sobre o Caixa Inicial disponível) e soma os reinvestimentos ao caixa.',
+            'Se quiser simular um giro mais conservador ou mais agressivo, ajuste o percentual de Giro Mensal (Mês 02+) no topo da aba.',
           ],
           exemplo:
-            'Funciona automaticamente tanto no Modo Giro & Empréstimos quanto no Modo Casa & Orçamento.',
+            'Com Caixa Inicial de R$ 8.755,19 e giro de 80%, o empréstimo simulado do Mês 02 é R$ 7.004,15 (80% de R$ 8.755,19).',
           irParaAba: 'historico',
           irParaModo: 'giro',
         },
@@ -1450,6 +1469,10 @@
               giro: {
                 ...base.giro,
                 ...(parsed.giro || {}),
+                taxaGiroProjecao:
+                  parsed.giro && parsed.giro.taxaGiroProjecao !== undefined
+                    ? parsed.giro.taxaGiroProjecao
+                    : base.giro.taxaGiroProjecao,
                 percentuais: { ...base.giro.percentuais, ...((parsed.giro && parsed.giro.percentuais) || {}) },
                 gastos: Array.isArray(parsed.giro && parsed.giro.gastos) ? parsed.giro.gastos : base.giro.gastos,
               },
@@ -1523,7 +1546,8 @@
         const potePess = lucroTotal * (pPess / 100);
         const potePorq = lucroTotal * (pPorq / 100);
 
-        const novoCaixaGiro = caixaInicial + principalVoltaGiro + poteReinv;
+        // Sem dupla contagem de devoluções já inclusas no caixa inicial: soma apenas Reinvestimento do lucro
+        const novoCaixaGiro = caixaInicial + poteReinv;
         const totalRetirar = poteFixas + potePess + potePorq;
 
         let gastoFixas = 0;
@@ -1671,7 +1695,7 @@
         if (modo === 'giro') {
           tagModo.textContent = 'Modo Giro & Empréstimos';
           descModo.textContent =
-            'Separa capital de giro e principal devolvido do lucro real realizado nos ciclos de 24 dias e contratos mensais.';
+            'Separa ciclos de 24 dias e contratos mensais sem duplicar valores, com trava de lucro até cobrir o principal.';
           painelGiro.classList.remove('hidden');
           painelCasa.classList.add('hidden');
         } else {
@@ -1688,18 +1712,18 @@
           `24d: ${formatarBRL(rGiro.lucro24d)} + Mensais: ${formatarBRL(rGiro.lucroMensal)}`;
         document.getElementById('giroKpiNovoCaixa').textContent = formatarBRL(rGiro.novoCaixaGiro);
         document.getElementById('giroKpiDetalheCaixa').textContent =
-          `Inicial (${formatarBRL(rGiro.caixaInicial)}) + Principal (${formatarBRL(rGiro.principalVoltaGiro)}) + Reinv. (${formatarBRL(rGiro.poteReinv)})`;
+          `Inicial (${formatarBRL(rGiro.caixaInicial)}) + Reinvestimento (${formatarBRL(rGiro.poteReinv)})`;
         document.getElementById('giroKpiPrincipalVolta').textContent = formatarBRL(rGiro.principalVoltaGiro);
         document.getElementById('giroKpiJurosMensais').textContent =
           `Juros / Lucro Mensais: ${formatarBRL(rGiro.lucroMensal)}`;
 
         const alertaProt = document.getElementById('alertaProtecaoGiro');
         if (rGiro.recebidoMensal > 0 && rGiro.recebidoMensal <= rGiro.principalMensal) {
-          alertaProt.innerHTML = `<strong>Trava de Proteção Ativa nos Mensais:</strong> Você recebeu <strong>${formatarBRL(rGiro.recebidoMensal)}</strong> de contratos mensais cujo principal original é <strong>${formatarBRL(rGiro.principalMensal)}</strong>. Como o principal ainda está sendo recuperado, 100% desse valor volta para o Caixa de Giro e <strong>R$ 0,00</strong> entra como lucro antecipado.`;
+          alertaProt.innerHTML = `<strong>Trava de Proteção Ativa nos Mensais:</strong> Você recebeu <strong>${formatarBRL(rGiro.recebidoMensal)}</strong> de contratos mensais cujo principal original é <strong>${formatarBRL(rGiro.principalMensal)}</strong>. Como o principal ainda está sendo recuperado, o lucro mensal fica em <strong>R$ 0,00</strong> e o Novo Caixa de Giro mantém <strong>${formatarBRL(rGiro.novoCaixaGiro)}</strong> sem dupla contagem.`;
         } else if (rGiro.recebidoMensal > rGiro.principalMensal) {
-          alertaProt.innerHTML = `<strong>Principal Recuperado + Lucro Liberado:</strong> Dos <strong>${formatarBRL(rGiro.recebidoMensal)}</strong> recebidos em contratos mensais, <strong>${formatarBRL(rGiro.principalVoltaGiro)}</strong> recompõem o seu Caixa de Giro e <strong>${formatarBRL(rGiro.lucroMensal)}</strong> excedentes entram no Lucro Líquido Realizado.`;
+          alertaProt.innerHTML = `<strong>Principal Recuperado + Lucro Liberado:</strong> Dos <strong>${formatarBRL(rGiro.recebidoMensal)}</strong> recebidos em contratos mensais, <strong>${formatarBRL(rGiro.principalVoltaGiro)}</strong> correspondem à recomposição do principal e <strong>${formatarBRL(rGiro.lucroMensal)}</strong> excedentes entram no Lucro Líquido Realizado.`;
         } else {
-          alertaProt.innerHTML = `<strong>Capital Protegido:</strong> O Caixa Inicial de <strong>${formatarBRL(rGiro.caixaInicial)}</strong> não entra na divisão de lucros. Apenas o lucro líquido realizado acima do capital emprestado é dividido nos 4 potes.`;
+          alertaProt.innerHTML = `<strong>Capital Protegido sem Duplicidade:</strong> O Caixa Inicial de <strong>${formatarBRL(rGiro.caixaInicial)}</strong> não entra na divisão de lucros e o Novo Caixa de Giro soma apenas a parcela reinvestida do lucro (<strong>${formatarBRL(rGiro.poteReinv)}</strong>).`;
         }
 
         document.getElementById('valPoteGiroFixas').textContent = formatarBRL(rGiro.poteFixas);
@@ -1726,9 +1750,7 @@
           ]
         );
 
-        document.getElementById('giroResumoManter').textContent = formatarBRL(
-          rGiro.principalVoltaGiro + rGiro.poteReinv
-        );
+        document.getElementById('giroResumoManter').textContent = formatarBRL(rGiro.novoCaixaGiro);
         document.getElementById('giroResumoRetirar').textContent = formatarBRL(rGiro.totalRetirar);
         document.getElementById('giroResumoGastoFixas').textContent =
           `${formatarBRL(rGiro.gastoFixas)} / Resta: ${formatarBRL(rGiro.saldoFixas)}`;
@@ -1871,11 +1893,13 @@
         const modo = dadosUsuario.modoAtivo;
         const badgeModo = document.getElementById('badgeModoHistorico');
         const descHist = document.getElementById('descHistoricoAutomatico');
+        const controleGiroWrap = document.getElementById('controleTaxaGiroWrap');
         const lbl1 = document.getElementById('lblHistKpi1');
         const lbl2 = document.getElementById('lblHistKpi2');
         const lbl3 = document.getElementById('lblHistKpi3');
 
         if (modo === 'casa') {
+          if (controleGiroWrap) controleGiroWrap.classList.add('hidden');
           if (badgeModo) badgeModo.textContent = 'Modo Casa & Orçamento';
           if (descHist) {
             descHist.innerHTML =
@@ -1928,11 +1952,12 @@
           return;
         }
 
-        // Modo Giro 100% Automático
+        // Modo Giro 100% Automático (Mês 01 espelha a base sem duplicação; Mês 02+ projeta giro encadeado)
+        if (controleGiroWrap) controleGiroWrap.classList.remove('hidden');
         if (badgeModo) badgeModo.textContent = 'Modo Giro & Empréstimos';
+        const taxaGiroPct = Math.min(100, num(dadosUsuario.giro.taxaGiroProjecao !== undefined ? dadosUsuario.giro.taxaGiroProjecao : 80));
         if (descHist) {
-          descHist.innerHTML =
-            '<strong>Totalmente automático:</strong> você não precisa digitar nada aqui. Os 12 meses são calculados na hora a partir dos seus lançamentos, somando o reinvestimento no Caixa de Giro e o acúmulo no Porquinho.';
+          descHist.innerHTML = `<strong>Totalmente automático:</strong> o <strong>Mês 01</strong> espelha a carteira atual (24d + principal mensal, sem duplicar e com trava de lucro até cobrir o principal), e do <strong>Mês 02 ao Mês 12</strong> a projeção aplica <strong>${taxaGiroPct}%</strong> de giro sobre o Caixa Inicial encadeado de cada mês.`;
         }
         if (lbl1) lbl1.textContent = 'Lucro Total Projetado (12 Meses)';
         if (lbl2) lbl2.textContent = 'Caixa de Giro Final (Mês 12)';
@@ -1941,62 +1966,70 @@
         thead.innerHTML = `
           <tr class="bg-brand-900 text-white">
             <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Mês</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Caixa Inicial</th>
             <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Emprestado</th>
             <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Recebido Total</th>
             <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Lucro do Mês</th>
             <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Reinvestido (+Giro)</th>
-            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Caixa Giro Acum.</th>
             <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Porquinho Acum.</th>
+            <th class="py-3 px-3.5 font-extrabold whitespace-nowrap">Caixa Final</th>
           </tr>
         `;
 
         const g = dadosUsuario.giro;
         const rGiro = calcularResumoGiro(g);
         const caixaInicialBase = num(g.caixaInicial);
-        const empBase = num(g.capitalEmprestado);
+        // Emprestado do Mês 01: soma apenas 24d + principal mensal (sem duplicar)
+        const empBaseM1 = num(g.capitalEmprestado) + num(g.principalOriginalMensal);
         const recTotalM1 = num(g.capitalRecebido24d) + num(g.totalRecebidoMensal);
-        const taxaRetornoSobreCaixa = caixaInicialBase > 0 ? rGiro.lucroTotal / caixaInicialBase : 0;
 
         const pctReinv = num(g.percentuais.reinvestir) / 100;
         const pctPorq = num(g.percentuais.porquinho) / 100;
+        const fatorGiro = taxaGiroPct / 100;
+        const fatorRetornoBruto = 1.30; // Retorno simulado de 130% sobre o giro mensal (30% de margem bruta)
 
-        let caixaAcumulado = caixaInicialBase;
+        let caixaAtual = caixaInicialBase;
         let porquinhoAcumulado = 0;
         let lucroTotal12 = 0;
 
         const linhasGiroHtml = [];
         for (let m = 1; m <= 12; m++) {
-          let empMes = empBase;
-          let recMes = recTotalM1;
-          let lucroMes = rGiro.lucroTotal;
+          const caixaInicialMes = caixaAtual;
+          let empMes = 0;
+          let recMes = 0;
+          let lucroMes = 0;
 
           if (m === 1) {
-            caixaAcumulado += rGiro.principalVoltaGiro;
+            empMes = empBaseM1;
+            recMes = recTotalM1;
+            // Trava de proteção: só libera lucro quando recebido supera o emprestado do mês
+            lucroMes = Math.max(0, recMes - empMes);
           } else {
-            const fatorCrescimento = caixaInicialBase > 0 ? caixaAcumulado / caixaInicialBase : 1;
-            empMes = empBase * fatorCrescimento;
-            lucroMes = caixaAcumulado * taxaRetornoSobreCaixa;
-            recMes = empMes + lucroMes;
+            empMes = Math.round(caixaInicialMes * fatorGiro * 100) / 100;
+            recMes = Math.round(empMes * fatorRetornoBruto * 100) / 100;
+            lucroMes = Math.max(0, Math.round((recMes - empMes) * 100) / 100);
           }
 
           const reinvestidoMes = lucroMes * pctReinv;
           const porqMes = lucroMes * pctPorq;
 
-          caixaAcumulado += reinvestidoMes;
           porquinhoAcumulado += porqMes;
           lucroTotal12 += lucroMes;
+          const caixaFinalMes = caixaInicialMes + reinvestidoMes;
+          caixaAtual = caixaFinalMes;
 
           linhasGiroHtml.push(`
             <tr class="${m === 1 ? 'bg-teal-50/40' : 'hover:bg-slate-50'}">
               <td class="py-2.5 px-3.5 font-extrabold text-brand-900 whitespace-nowrap">
                 Mês ${String(m).padStart(2, '0')} ${m === 1 ? '(Atual)' : ''}
               </td>
+              <td class="py-2.5 px-3.5 font-semibold text-slate-700 whitespace-nowrap">${formatarBRL(caixaInicialMes)}</td>
               <td class="py-2.5 px-3.5 font-semibold text-slate-700 whitespace-nowrap">${formatarBRL(empMes)}</td>
               <td class="py-2.5 px-3.5 font-semibold text-slate-700 whitespace-nowrap">${formatarBRL(recMes)}</td>
               <td class="py-2.5 px-3.5 font-extrabold text-teal-700 whitespace-nowrap">${formatarBRL(lucroMes)}</td>
               <td class="py-2.5 px-3.5 font-bold text-teal-800 whitespace-nowrap">+ ${formatarBRL(reinvestidoMes)}</td>
-              <td class="py-2.5 px-3.5 font-extrabold text-brand-900 whitespace-nowrap">${formatarBRL(caixaAcumulado)}</td>
               <td class="py-2.5 px-3.5 font-extrabold text-amber-800 whitespace-nowrap">${formatarBRL(porquinhoAcumulado)}</td>
+              <td class="py-2.5 px-3.5 font-extrabold text-brand-900 whitespace-nowrap">${formatarBRL(caixaFinalMes)}</td>
             </tr>
           `);
         }
@@ -2004,7 +2037,7 @@
         tbody.innerHTML = linhasGiroHtml.join('');
 
         document.getElementById('histKpiLucro12').textContent = formatarBRL(lucroTotal12);
-        document.getElementById('histKpiCaixaFinal12').textContent = formatarBRL(caixaAcumulado);
+        document.getElementById('histKpiCaixaFinal12').textContent = formatarBRL(caixaAtual);
         document.getElementById('histKpiPorquinho12').textContent = formatarBRL(porquinhoAcumulado);
       }
 
@@ -2103,6 +2136,10 @@
         document.getElementById('inCapitalRecebido24d').value = g.capitalRecebido24d || '';
         document.getElementById('inTotalRecebidoMensal').value = g.totalRecebidoMensal || '';
         document.getElementById('inPrincipalOriginalMensal').value = g.principalOriginalMensal || '';
+        const elTaxaGiro = document.getElementById('inTaxaGiroProj');
+        if (elTaxaGiro) {
+          elTaxaGiro.value = g.taxaGiroProjecao !== undefined ? g.taxaGiroProjecao : 80;
+        }
 
         document.getElementById('pctGiroFixas').value = g.percentuais.fixas;
         document.getElementById('pctGiroReinvestir').value = g.percentuais.reinvestir;
@@ -2420,6 +2457,16 @@
         document.querySelectorAll('.giro-campo').forEach((inp) => {
           inp.addEventListener('input', atualizarCamposGiro);
         });
+
+        const elTaxaGiroInput = document.getElementById('inTaxaGiroProj');
+        if (elTaxaGiroInput) {
+          elTaxaGiroInput.addEventListener('input', () => {
+            const val = Math.min(100, num(elTaxaGiroInput.value));
+            dadosUsuario.giro.taxaGiroProjecao = val;
+            salvarDadosUsuario(sessaoAtual.email, dadosUsuario);
+            renderizarHistorico12();
+          });
+        }
 
         function atualizarPctGiro() {
           dadosUsuario.giro.percentuais.fixas = num(document.getElementById('pctGiroFixas').value);
